@@ -212,7 +212,7 @@ pwsh ./cnex/scripts/run-bie5-e2e.ps1 -SkipBuild
 
 ## 已知限制（P0 之后）
 
-- 中文 UI/IME 的**人工窗口走查**尚未自动化（E2E 已验证中文字体被选中、189 条译文加载、UIFactory 钩子和实际 UGUI 文本为中文；无图形批处理不能替代真实系统输入法/最长文案逐屏检查）。
+- 中文 UI/IME 的**人工窗口走查**尚未自动化（E2E 已验证中文字体被选中、275 条译文加载、`Loc.MissingCount=0`、UIFactory 钩子和实际 UGUI 文本为中文；无图形批处理不能替代真实系统输入法/最长文案逐屏检查）。
 - 中文字体目前使用 Windows 已装动态字体链，不随发布包再分发字体；无 CJK 字体的系统需要后续附带开放许可字体包。
 - `cnex_eval_csharp` 依赖宿主 Mono 的 Reflection.Emit/SRE；目标游戏若不支持，请使用结构化的 `methods_invoke` 等工具。
 - UI 的固定文案、配置说明、操作提示、按钮和动态状态已中文化；运行时来自游戏/Unity/BepInEx 的原始日志、类型/成员/路径和业务数据按要求原样显示，不翻译（CN-2）。
