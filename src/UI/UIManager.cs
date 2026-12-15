@@ -1,3 +1,6 @@
+// Modified by UnityExplorerCNEX from upstream (UnityExplorer 4.13.6 / UniverseLib pin 0a84d9e)
+// on 2026-12-16: Chinese localization hooks/font integration. See CHANGES.md.
+
 using UnityExplorer.Config;
 using UnityExplorer.CSConsole;
 using UnityExplorer.Inspectors;

@@ -1,4 +1,7 @@
-﻿using System.Collections;
+// Modified by UnityExplorerCNEX from upstream (UnityExplorer 4.13.6 / UniverseLib pin 0a84d9e)
+// on 2026-12-16: Chinese localization hooks/font integration. See CHANGES.md.
+
+using System.Collections;
 using UnityEngine.EventSystems;
 using UnityExplorer.UI;
 using UnityExplorer.UI.Panels;
@@ -22,7 +25,7 @@ namespace UnityExplorer.Inspectors.MouseInspectors
         public override void OnBeginMouseInspect()
         {
             SetupUIRaycast();
-            MouseInspector.Instance.UpdateInspectorTitle(DEFAULT_INSPECTOR_TITLE);
+            MouseInspector.Instance.UpdateInspectorTitle(UnityExplorer.Cnex.Localization.Loc.T(DEFAULT_INSPECTOR_TITLE));
             MouseInspector.Instance.UpdateObjectPathLabel("");
         }
 
@@ -73,9 +76,9 @@ namespace UnityExplorer.Inspectors.MouseInspectors
             }
 
             if (currentHitObjects.Any())
-                MouseInspector.Instance.UpdateObjectNameLabel($"Click to view UI Objects under mouse: {currentHitObjects.Count}");
+                MouseInspector.Instance.UpdateObjectNameLabel(UnityExplorer.Cnex.Localization.Loc.F("Click to view UI Objects under mouse: {0}", currentHitObjects.Count));
             else
-                MouseInspector.Instance.UpdateObjectNameLabel("No UI objects under mouse.");
+                MouseInspector.Instance.UpdateObjectNameLabel(UnityExplorer.Cnex.Localization.Loc.T("No UI objects under mouse."));
         }
 
         private static void SetupUIRaycast()

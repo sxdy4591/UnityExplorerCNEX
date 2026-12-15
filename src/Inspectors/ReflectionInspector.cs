@@ -1,3 +1,6 @@
+// Modified by UnityExplorerCNEX from upstream (UnityExplorer 4.13.6 / UniverseLib pin 0a84d9e)
+// on 2026-12-16: Chinese localization hooks/font integration. See CHANGES.md.
+
 using System.Collections;
 using System.Diagnostics;
 using System.Reflection.Emit;
@@ -152,7 +155,7 @@ namespace UnityExplorer.Inspectors
             string asmText;
             if (TargetType.Assembly is AssemblyBuilder || string.IsNullOrEmpty(TargetType.Assembly.Location))
             {
-                asmText = $"{TargetType.Assembly.GetName().Name} <color=grey><i>(in memory)</i></color>";
+                asmText = $"{TargetType.Assembly.GetName().Name} <color=grey><i>({UnityExplorer.Cnex.Localization.Loc.T("in memory")})</i></color>";
                 dnSpyButton.GameObject.SetActive(false);
             }
             else
@@ -518,7 +521,7 @@ namespace UnityExplorer.Inspectors
             GameObject toggleObj = UIFactory.CreateToggle(rowObj, "AutoUpdateToggle", out autoUpdateToggle, out Text toggleText);
             UIFactory.SetLayoutElement(toggleObj, minWidth: 125, minHeight: 25);
             autoUpdateToggle.isOn = false;
-            toggleText.text = "Auto-update";
+            toggleText.text = UnityExplorer.Cnex.Localization.Loc.T("Auto-update");
         }
 
         // Second row
@@ -572,7 +575,7 @@ namespace UnityExplorer.Inspectors
                 MemberTypes.Constructor => SignatureHighlighter.CLASS_INSTANCE,
                 _ => throw new NotImplementedException()
             };
-            toggleText.text = $"<color={color}>{type}</color>";
+            toggleText.text = $"<color={color}>{UnityExplorer.Cnex.Localization.Loc.T(type.ToString())}</color>";
 
             toggle.graphic.TryCast<Image>().color = color.ToColor() * 0.65f;
 

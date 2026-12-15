@@ -1,3 +1,6 @@
+// Modified by UnityExplorerCNEX from upstream (UnityExplorer 4.13.6 / UniverseLib pin 0a84d9e)
+// on 2026-12-16: Chinese localization hooks/font integration. See CHANGES.md.
+
 using System.Collections;
 using UnityEngine.SceneManagement;
 using UnityExplorer.UI;
@@ -224,7 +227,7 @@ namespace UnityExplorer.ObjectExplorer
 
             GameObject refreshToggle = UIFactory.CreateToggle(refreshRow, "RefreshToggle", out Toggle toggle, out Text text);
             UIFactory.SetLayoutElement(refreshToggle, flexibleWidth: 9999);
-            text.text = "Auto-update (1 second)";
+            text.text = UnityExplorer.Cnex.Localization.Loc.T("Auto-update (1 second)");
             text.alignment = TextAnchor.MiddleLeft;
             text.color = Color.white;
             text.fontSize = 12;

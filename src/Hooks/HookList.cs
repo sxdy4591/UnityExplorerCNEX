@@ -1,4 +1,7 @@
-﻿using HarmonyLib;
+// Modified by UnityExplorerCNEX from upstream (UnityExplorer 4.13.6 / UniverseLib pin 0a84d9e)
+// on 2026-12-16: Chinese localization hooks/font integration. See CHANGES.md.
+
+using HarmonyLib;
 using System.Collections.Specialized;
 using UnityExplorer.UI.Panels;
 using UniverseLib.UI;
@@ -65,7 +68,7 @@ namespace UnityExplorer.Hooks
 
             cell.MethodNameLabel.text = SignatureHighlighter.ParseMethod(hook.TargetMethod);
 
-            cell.ToggleActiveButton.ButtonText.text = hook.Enabled ? "On" : "Off";
+            cell.ToggleActiveButton.ButtonText.text = UnityExplorer.Cnex.Localization.Loc.T(hook.Enabled ? "On" : "Off");
             RuntimeHelper.SetColorBlockAuto(cell.ToggleActiveButton.Component,
                 hook.Enabled ? new Color(0.15f, 0.2f, 0.15f) : new Color(0.2f, 0.2f, 0.15f));
         }

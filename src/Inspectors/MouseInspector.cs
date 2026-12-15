@@ -1,3 +1,6 @@
+// Modified by UnityExplorerCNEX from upstream (UnityExplorer 4.13.6 / UniverseLib pin 0a84d9e)
+// on 2026-12-16: Chinese localization hooks/font integration. See CHANGES.md.
+
 using UnityExplorer.Config;
 using UnityExplorer.Inspectors.MouseInspectors;
 using UnityExplorer.UI;
@@ -87,7 +90,7 @@ namespace UnityExplorer.Inspectors
         {
             CurrentInspector.ClearHitData();
 
-            objNameLabel.text = "No hits...";
+                objNameLabel.text = UnityExplorer.Cnex.Localization.Loc.T("No hits...");
             objPathLabel.text = "";
         }
 

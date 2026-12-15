@@ -1,4 +1,7 @@
-﻿using System.Diagnostics.CodeAnalysis;
+// Modified by UnityExplorerCNEX from upstream (UnityExplorer 4.13.6 / UniverseLib pin 0a84d9e)
+// on 2026-12-16: Chinese localization hooks/font integration. See CHANGES.md.
+
+using System.Diagnostics.CodeAnalysis;
 
 #nullable enable
 
@@ -13,7 +16,7 @@ public class WorldInspector : MouseInspectorBase
     {
         if (!EnsureMainCamera())
         {
-            ExplorerCore.LogWarning("No valid cameras found! Cannot inspect world!");
+            ExplorerCore.LogWarning(UnityExplorer.Cnex.Localization.Loc.T("No valid cameras found! Cannot inspect world!"));
         }
     }
 
@@ -35,7 +38,7 @@ public class WorldInspector : MouseInspectorBase
         var camera = EnsureMainCamera();
         if (camera == null)
         {
-            ExplorerCore.LogWarning("No Main Camera was found, unable to inspect world!");
+            ExplorerCore.LogWarning(UnityExplorer.Cnex.Localization.Loc.T("No Main Camera was found, unable to inspect world!"));
             MouseInspector.Instance.StopInspect();
             return;
         }
@@ -58,8 +61,8 @@ public class WorldInspector : MouseInspectorBase
         if (obj != lastHitObject)
         {
             lastHitObject = obj;
-            MouseInspector.Instance.UpdateObjectNameLabel($"<b>Click to Inspect:</b> <color=cyan>{obj.name}</color>");
-            MouseInspector.Instance.UpdateObjectPathLabel($"Path: {obj.transform.GetTransformPath(true)}");
+            MouseInspector.Instance.UpdateObjectNameLabel(UnityExplorer.Cnex.Localization.Loc.F("<b>Click to Inspect:</b> <color=cyan>{0}</color>", obj.name));
+            MouseInspector.Instance.UpdateObjectPathLabel(UnityExplorer.Cnex.Localization.Loc.F("Path: {0}", obj.transform.GetTransformPath(true)));
         }
     }
 
@@ -80,9 +83,9 @@ public class WorldInspector : MouseInspectorBase
         {
             MainCamera = camera;
             MouseInspector.Instance.UpdateInspectorTitle(
-                $"<b>World Inspector ({camera.name})</b> (press <b>ESC</b> to cancel)"
+                UnityExplorer.Cnex.Localization.Loc.F("<b>World Inspector ({0})</b> (press <b>ESC</b> to cancel)", camera.name)
             );
-            ExplorerCore.Log($"Using '{camera.transform.GetTransformPath(true)}'");
+            ExplorerCore.Log(UnityExplorer.Cnex.Localization.Loc.F("Using '{0}'", camera.transform.GetTransformPath(true)));
             return camera;
         }
         return null;
@@ -101,7 +104,7 @@ public class WorldInspector : MouseInspectorBase
             return true;
         }
 
-        ExplorerCore.LogWarning("No Camera.main found, trying to find a camera named 'Main Camera' or 'MainCamera'...");
+        ExplorerCore.LogWarning(UnityExplorer.Cnex.Localization.Loc.T("No Camera.main found, trying to find a camera named 'Main Camera' or 'MainCamera'..."));
         camera = Camera.allCameras.FirstOrDefault(
             c => c.name == "Main Camera" || c.name == "MainCamera");
         if (camera != null)
@@ -109,7 +112,7 @@ public class WorldInspector : MouseInspectorBase
             return true;
         }
 
-        ExplorerCore.LogWarning("No camera named 'Main Camera' or 'MainCamera' found, using the first camera created...");
+        ExplorerCore.LogWarning(UnityExplorer.Cnex.Localization.Loc.T("No camera named 'Main Camera' or 'MainCamera' found, using the first camera created..."));
         camera = Camera.allCameras.FirstOrDefault();
         if (camera != null)
         {
@@ -117,7 +120,7 @@ public class WorldInspector : MouseInspectorBase
         }
 
         // If we reach here, no cameras were found at all.
-        ExplorerCore.LogWarning("No valid main cameras found!");
+        ExplorerCore.LogWarning(UnityExplorer.Cnex.Localization.Loc.T("No valid main cameras found!"));
         return false;
     }
 }

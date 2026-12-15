@@ -1,4 +1,7 @@
-﻿using UnityExplorer.UI.Panels;
+// Modified by UnityExplorerCNEX from upstream (UnityExplorer 4.13.6 / UniverseLib pin 0a84d9e)
+// on 2026-12-16: Chinese localization hooks/font integration. See CHANGES.md.
+
+using UnityExplorer.UI.Panels;
 using UniverseLib.UI;
 using UniverseLib.UI.Models;
 
@@ -327,13 +330,13 @@ namespace UnityExplorer.UI.Widgets
             // activeSelf
             GameObject activeToggleObj = UIFactory.CreateToggle(secondRow, "ActiveSelf", out ActiveSelfToggle, out ActiveSelfText);
             UIFactory.SetLayoutElement(activeToggleObj, minHeight: 25, minWidth: 100);
-            ActiveSelfText.text = "ActiveSelf";
+            ActiveSelfText.text = UnityExplorer.Cnex.Localization.Loc.T("ActiveSelf");
             ActiveSelfToggle.onValueChanged.AddListener(OnActiveSelfToggled);
 
             // isStatic
             GameObject isStaticObj = UIFactory.CreateToggle(secondRow, "IsStatic", out IsStaticToggle, out Text staticText);
             UIFactory.SetLayoutElement(isStaticObj, minHeight: 25, minWidth: 80);
-            staticText.text = "IsStatic";
+            staticText.text = UnityExplorer.Cnex.Localization.Loc.T("IsStatic");
             staticText.color = Color.grey;
             IsStaticToggle.interactable = false;
 

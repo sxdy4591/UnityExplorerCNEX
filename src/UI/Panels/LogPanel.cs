@@ -1,4 +1,7 @@
-﻿using System.Diagnostics;
+// Modified by UnityExplorerCNEX from upstream (UnityExplorer 4.13.6 / UniverseLib pin 0a84d9e)
+// on 2026-12-16: Chinese localization hooks/font integration. See CHANGES.md.
+
+using System.Diagnostics;
 using UnityExplorer.Config;
 using UniverseLib.UI;
 using UniverseLib.UI.Models;
@@ -166,7 +169,7 @@ namespace UnityExplorer.UI.Panels
 
             GameObject unityToggle = UIFactory.CreateToggle(optionsRow, "UnityLogToggle", out Toggle toggle, out Text toggleText);
             UIFactory.SetLayoutElement(unityToggle, minHeight: 25, minWidth: 150);
-            toggleText.text = "Log Unity Debug?";
+            toggleText.text = UnityExplorer.Cnex.Localization.Loc.T("Log Unity Debug?");
             toggle.isOn = ConfigManager.Log_Unity_Debug.Value;
             ConfigManager.Log_Unity_Debug.OnValueChanged += (bool val) => toggle.isOn = val;
             toggle.onValueChanged.AddListener((bool val) => ConfigManager.Log_Unity_Debug.Value = val);

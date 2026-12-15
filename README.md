@@ -4,13 +4,13 @@
 
 UnityExplorerCNEX（项目名 `UnityExplorerCNEX`，插件名 `UnityExplorer CNEX Runtime`）基于 yukieiji UnityExplorer 4.13.6 的探索能力，把运行中的 Unity/BepInEx 5 Mono 游戏变成外部 AI 可以直接读取、验证和试验的结构化环境。它不是游戏内聊天助手、不调用模型、不需要 API Key，也不生成或自动部署插件。
 
-> 当前版本：`0.2.0`（P0 运行时内核 + P1 工具补全）。支持目标：**BepInEx 5，Mono，Windows x64**。不包含 BepInEx 6、IL2CPP、MelonLoader、Standalone 验收。
+> 当前版本：`0.3.0`（P0 运行时内核 + P1 工具补全 + 完整固定文案汉化 + 公开发布合规整理）。支持目标：**BepInEx 5，Mono，Windows x64**。不包含 BepInEx 6、IL2CPP、MelonLoader、Standalone 验收。
 
 ## 现在能做什么
 
 - **35 个运行时工具**：元数据、场景/对象/组件、字段读取与写入、方法调用、C# 求值、增量日志、句柄释放与审计；P1 新增 UI 文本/按钮、数组与批量成员、IL/引用/调用追踪、对象动作。通过 **MCP stdio** 或中文 **CLI** 暴露。
 - **独立 BepInEx 5 插件**：`Cnex.Runtime.dll` 不引用 UnityExplorer 主程序集，可单独加载，启动即可试验（默认 `AllowExperiments=true`）。
-- **中文特化 UI**：189 条 zh-CN 显示目录；普通 UI 与 Console 使用动态中文字体（实测：Microsoft YaHei UI / NSimSun）；UI 仅通过薄显示钩子接入，不重写原版面板。
+- **中文特化 UI**：275 条 zh-CN 显示目录；普通 UI 与 Console 使用动态中文字体（实测：Microsoft YaHei UI / NSimSun）；固定文案、配置说明、操作提示和动态状态均中文化（E2E 验证初始化缺失键为 0）；UI 仅通过薄显示钩子接入，不重写原版面板。
 - **可回滚的工程**：`cnex/` 分层独立项目、固定 SDK、fail-fast 构建、无第三方测试包的协议/边车/E2E 测试、干净的新 Git 历史。
 
 ## 目录与依赖方向
@@ -42,6 +42,14 @@ UnityExplorerCNEX/
 
 前置：Windows、PowerShell 7、.NET SDK 10.0.4xx（`global.json` 固定 10.0.403）、可联网还原 NuGet。
 
+**先取得本地引用程序集**：仓库**不再提交/发布** Unity、BepInEx 等第三方引用 DLL（见 [references](docs/references.md)）。在自己的上游固定提交克隆（`yukieiji/UnityExplorer` commit `a96f351…`）上运行一次：
+
+```powershell
+pwsh ./cnex/scripts/prepare-references.ps1 -UpstreamPath ..\UnityExplorer-upstream
+```
+
+这些文件落在被 `.gitignore` 忽略的 `lib/`、`UniverseLib/lib/`、`UnityEditorPackage/Runtime/*.dll`，不会进入 Git。缺少引用时构建脚本会 fail-fast 并给出指引。
+
 ```powershell
 pwsh ./cnex/scripts/build-bie5.ps1
 ```
@@ -58,7 +66,7 @@ pwsh ./cnex/scripts/build-bie5.ps1
 3. 启动游戏。BepInEx 日志会看到：
 
 ```text
-Loading [UnityExplorer CNEX Runtime 0.2.0]
+Loading [UnityExplorer CNEX Runtime 0.3.0]
 CNEX 运行时服务已启用（协议 v1，端口 <port>，AllowExperiments=True）...
 CNEX 会话发现文件：<data>\sessions\<pid>.json
 CNEX 审计日志：<data>\audit\audit.jsonl（已启用）
@@ -122,7 +130,7 @@ MCP 客户端配置示例（stdio）：
 
 DSH 中工具以 `mcp__cnex__cnex_*` 暴露（如 `mcp__cnex__cnex_session_get`）。工具描述、标题、错误和本指南均为中文，代码符号/字段/工具名保持英文。给 AI 的操作模板见 [AI 工作流](docs/AI-WORKFLOW.zh-CN.md) 与 [技能文件](skills/unityexplorer-cnex/SKILL.md)。
 
-## 工具（0.2.0：35 个）
+## 工具（0.3.0：35 个）
 
 ### P0 基础工具（14）
 
@@ -194,7 +202,7 @@ pwsh ./cnex/scripts/build-test-host.ps1 -UnityPath 'F:\unity2022o\Editor\Unity.e
 pwsh ./cnex/scripts/run-bie5-e2e.ps1 -SkipBuild
 ```
 
-本次 P0 在本机实际通过：协议测试 9 项、边车契约 10 项、真实宿主 E2E 56 项（包括中文 UI 文本/字体、错令牌拒绝、缺参/失效句柄、C# 编译与应用异常、暂停恢复、MCP 调用、优雅退出清理）。P1 补全后真实宿主 E2E 扩展到 **84 项**，新增覆盖 UI 文本/按钮/点击、数组/批量、IL/引用、Harmony 追踪、对象动作及销毁后 `stale_handle`。详细环境、命令和未覆盖项见 [P0 验收记录](docs/validation/P0-acceptance.md) 与 [P1 工具验收记录](docs/validation/P1-tools-acceptance.md)。
+本次 P0 在本机实际通过：协议测试 9 项、边车契约 10 项、真实宿主 E2E 56 项（包括中文 UI 文本/字体、错令牌拒绝、缺参/失效句柄、C# 编译与应用异常、暂停恢复、MCP 调用、优雅退出清理）。P1 补全后真实宿主 E2E 扩展到 **84 项**，新增覆盖 UI 文本/按钮/点击、数组/批量、IL/引用、Harmony 追踪、对象动作及销毁后 `stale_handle`。0.3.0 中文化完成后再扩展到 **86 项**，并验证 `Loc.MissingCount=0` 以及原先直接赋值/切换后才出现的英文标签在真实 UGUI 中已变中文。详细环境、命令和未覆盖项见 [P0 验收记录](docs/validation/P0-acceptance.md)、[P1 工具验收记录](docs/validation/P1-tools-acceptance.md) 与 [0.3.0 中文化与合规验收](docs/validation/P2-zh-compliance.md)。
 
 ### Unity / Mono 运行时说明
 
@@ -207,7 +215,7 @@ pwsh ./cnex/scripts/run-bie5-e2e.ps1 -SkipBuild
 - 中文 UI/IME 的**人工窗口走查**尚未自动化（E2E 已验证中文字体被选中、189 条译文加载、UIFactory 钩子和实际 UGUI 文本为中文；无图形批处理不能替代真实系统输入法/最长文案逐屏检查）。
 - 中文字体目前使用 Windows 已装动态字体链，不随发布包再分发字体；无 CJK 字体的系统需要后续附带开放许可字体包。
 - `cnex_eval_csharp` 依赖宿主 Mono 的 Reflection.Emit/SRE；目标游戏若不支持，请使用结构化的 `methods_invoke` 等工具。
-- 部分长尾 UI 文案/配置说明/动态模板仍是英文；主流程、面板名、按钮、配置名和主要状态已中文化。
+- UI 的固定文案、配置说明、操作提示、按钮和动态状态已中文化；运行时来自游戏/Unity/BepInEx 的原始日志、类型/成员/路径和业务数据按要求原样显示，不翻译（CN-2）。
 - 首版不做 Hook 管理工具、快照/差异、对象创建专用工具、报告导出或自动撤销；不内置反编译器、不生成/编译/部署 Mod。
 - 手动重启用 `--pid`；默认 TTL 30 分钟内有效句柄会在过期后返回 `stale_handle`，重新查询即可。
 

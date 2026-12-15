@@ -15,7 +15,7 @@ namespace UnityExplorer.Cnex.Bridge
     public sealed class McpServer
     {
         public const string ServerName = "unityexplorer-cnex";
-        public const string ServerVersion = "0.2.0";
+        public const string ServerVersion = "0.3.0";
         private static readonly string[] SupportedProtocolVersions = { "2025-06-18", "2025-03-26", "2024-11-05" };
 
         private readonly int? pinnedPid;

@@ -1,4 +1,7 @@
-﻿using UnityExplorer.CacheObject.Views;
+// Modified by UnityExplorerCNEX from upstream (UnityExplorer 4.13.6 / UniverseLib pin 0a84d9e)
+// on 2026-12-16: Chinese localization hooks/font integration. See CHANGES.md.
+
+using UnityExplorer.CacheObject.Views;
 using UnityExplorer.Inspectors;
 using UnityExplorer.UI.Widgets;
 using UniverseLib.UI.ObjectPool;
@@ -100,16 +103,16 @@ namespace UnityExplorer.CacheObject
                 if (HasArguments)
                 {
                     if (!Evaluating)
-                        cell.EvaluateButton.ButtonText.text = $"Evaluate ({Arguments.Length + GenericArguments.Length})";
+                cell.EvaluateButton.ButtonText.text = UnityExplorer.Cnex.Localization.Loc.F("Evaluate ({0})", Arguments.Length + GenericArguments.Length);
                     else
                     {
-                        cell.EvaluateButton.ButtonText.text = "Hide";
+                cell.EvaluateButton.ButtonText.text = UnityExplorer.Cnex.Localization.Loc.T("Hide");
                         Evaluator.UIRoot.transform.SetParent(cell.EvaluateHolder.transform, false);
                         RuntimeHelper.SetColorBlock(cell.EvaluateButton.Component, evalEnabledColor, evalEnabledColor * 1.3f);
                     }
                 }
                 else
-                    cell.EvaluateButton.ButtonText.text = "Evaluate";
+                cell.EvaluateButton.ButtonText.text = UnityExplorer.Cnex.Localization.Loc.T("Evaluate");
 
                 if (!Evaluating)
                     RuntimeHelper.SetColorBlock(cell.EvaluateButton.Component, evalDisabledColor, evalDisabledColor * 1.3f);

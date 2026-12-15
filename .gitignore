@@ -363,3 +363,10 @@ MigrationBackup/
 # CNEX local runtime/session data
 .runtime-data/
 
+# Local reference assemblies / native-modding binaries are NEVER redistributed in this repository.
+# They are supplied from the user's own Unity/BepInEx installation or from the pinned upstream checkouts.
+# See docs/references.md and cnex/scripts/prepare-references.ps1. The files remain available locally
+# for this working copy, but Git must not track or publish them.
+/lib/
+/UniverseLib/lib/
+/UnityEditorPackage/Runtime/*.dll

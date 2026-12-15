@@ -1,3 +1,4 @@
+<!-- Modified by UnityExplorerCNEX on 2026-12-16: BIE5 localization project reference. See CHANGES.md. -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Library</OutputType>

@@ -16,7 +16,7 @@ namespace UnityExplorer.Cnex.Runtime
     /// </summary>
     public sealed class CnexHost : IDisposable
     {
-        public const string Version = "0.2.0";
+        public const string Version = "0.3.0";
 
         public CnexHostOptions Options { get; private set; }
         public RuntimePolicy Policy { get; private set; }

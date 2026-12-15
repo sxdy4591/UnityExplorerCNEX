@@ -1,4 +1,7 @@
-﻿using System.Collections;
+// Modified by UnityExplorerCNEX from upstream (UnityExplorer 4.13.6 / UniverseLib pin 0a84d9e)
+// on 2026-12-16: Chinese localization hooks/font integration. See CHANGES.md.
+
+using System.Collections;
 using UnityExplorer.CacheObject.IValues;
 using UnityExplorer.CacheObject.Views;
 using UniverseLib.UI;
@@ -191,7 +194,7 @@ namespace UnityExplorer.CacheObject
             switch (State)
             {
                 case ValueState.NotEvaluated:
-                    return $"<i>{NOT_YET_EVAL} ({SignatureHighlighter.Parse(FallbackType, true)})</i>";
+                    return $"<i>{UnityExplorer.Cnex.Localization.Loc.T(NOT_YET_EVAL)} ({SignatureHighlighter.Parse(FallbackType, true)})</i>";
 
                 case ValueState.Exception:
                     return $"<i><color=#eb4034>{LastException.ReflectionExToString()}</color></i>";

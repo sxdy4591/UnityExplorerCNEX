@@ -1,4 +1,7 @@
-﻿using HarmonyLib;
+// Modified by UnityExplorerCNEX from upstream (UnityExplorer 4.13.6 / UniverseLib pin 0a84d9e)
+// on 2026-12-16: Chinese localization hooks/font integration. See CHANGES.md.
+
+using HarmonyLib;
 using UniverseLib.UI;
 using UniverseLib.UI.Models;
 #if UNHOLLOWER
@@ -106,7 +109,7 @@ internal class TimeScaleWidget
     {
         Color color = locked ? new Color(0.3f, 0.3f, 0.2f) : new Color(0.2f, 0.2f, 0.2f);
         RuntimeHelper.SetColorBlock(lockBtn.Component, color, color * 1.2f, color * 0.7f);
-        lockBtn.ButtonText.text = locked ? "Unlock" : "Lock";
+        lockBtn.ButtonText.text = UnityExplorer.Cnex.Localization.Loc.T(locked ? "Unlock" : "Lock");
     }
 
     // Only allow Time.timeScale to be set if the user hasn't "locked" it or if we are setting the value internally.
