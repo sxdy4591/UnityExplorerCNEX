@@ -1,204 +1,167 @@
-<p align="center">
-  <img align="center" src="img/icon.png">
-</p>
+# UnityExplorerCNEX
 
-<p align="center">
-  🔍 An in-game UI for exploring, debugging and modifying Unity games.
-</p>
-<p align="center">
-  ✔️ Supports most Unity versions from 5.2 to 2021+ (IL2CPP and Mono).
-</p>
-<p align="center">
-  ✨ Powered by <a href="https://github.com/yukieiji/UniverseLib">UniverseLib</a><br>
-  🛠️ This is fork of <a href="https://github.com/sinai-dev/UnityExplorer">UnityExplorer</a> maintained by yukieiji<br>
-</p>
+**面向 AI 编程代理的 BepInEx 5 Mono 运行时探查与试验基础设施。**
 
-## Changes from original 
-- Bug fixes due to continued development
-  - Il2CPP and Mono support for BepInEx 6.x be.647+([DL:Il2CPP](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx.Unity.IL2CPP.CoreCLR.zip)/[DL:Mono](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx6.Unity.Mono.zip))
-  - Compatible with MelonLoader 0.6.x(OpenBeta) or later([DL](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.MelonLoader.IL2CPP.CoreCLR.zip))
-  - and etc..
-- Some new featuree
-- Stabilize overall performance by adjusting project settings, etc.
+UnityExplorerCNEX（项目名 `UnityExplorerCNEX`，插件名 `UnityExplorer CNEX Runtime`）基于 yukieiji UnityExplorer 4.13.6 的探索能力，把运行中的 Unity/BepInEx 5 Mono 游戏变成外部 AI 可以直接读取、验证和试验的结构化环境。它不是游戏内聊天助手、不调用模型、不需要 API Key，也不生成或自动部署插件。
 
-If there are any bugs or features you want, please create a [ticket](https://github.com/yukieiji/UnityExplorer/issues/new/choose)!
+> 当前版本：`0.1.0`（P0 运行时内核）。支持目标：**BepInEx 5，Mono，Windows x64**。不包含 BepInEx 6、IL2CPP、MelonLoader、Standalone 验收。
 
-### Comparison with other forks
-- New features while keeping high compatibility
-- stability
+## 现在能做什么
 
-# Releases  [![](https://img.shields.io/github/downloads/yukieiji/UnityExplorer/total.svg)](../../releases)
+- **14 个运行时工具**：元数据、场景/对象/组件、字段读取与写入、方法调用、C# 求值、增量日志、句柄释放与审计，通过 **MCP stdio** 或中文 **CLI** 暴露。
+- **独立 BepInEx 5 插件**：`Cnex.Runtime.dll` 不引用 UnityExplorer 主程序集，可单独加载，启动即可试验（默认 `AllowExperiments=true`）。
+- **中文特化 UI**：189 条 zh-CN 显示目录；普通 UI 与 Console 使用动态中文字体（实测：Microsoft YaHei UI / NSimSun）；UI 仅通过薄显示钩子接入，不重写原版面板。
+- **可回滚的工程**：`cnex/` 分层独立项目、固定 SDK、fail-fast 构建、无第三方测试包的协议/边车/E2E 测试、干净的新 Git 历史。
 
-[![](https://img.shields.io/github/release/yukieiji/UnityExplorer.svg?label=version)](../../releases/latest) [![](https://img.shields.io/github/workflow/status/yukieiji/UnityExplorer/Build%20UnityExplorer)](https://github.com/yukieiji/UnityExplorer/actions) [![](https://img.shields.io/github/downloads/yukieiji/UnityExplorer/latest/total.svg)](../../releases/latest)
+## 目录与依赖方向
 
-
-## Release schedule
-
-Releases will be posted at most once per week, generally on weekends. 
-
-Nightly builds can be found [here](https://github.com/yukieiji/UnityExplorer/actions).
-
-## BepInEx
-
-| Release | IL2CPP(Il2CppInterop) | IL2CPP(Unhollower) | Mono |
-| ------- | ------ |  ------ | ---- |
-| BIE 6.X be.647+ or BIE 6.0-pre.2+ | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx.Unity.IL2CPP.CoreCLR.zip) | ✖️ n/a | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx6.Unity.Mono.zip) |
-| BIE 6.X be.472 to be.577 or BIE 6.0-pre.1(**NOT pre.2**) | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx.IL2CPP.CoreCLR.zip) | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx.IL2CPP.zip)  | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx6.Mono.zip) |
-| BIE 5.X | ✖️ n/a |  ✖️ n/a |  ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx5.Mono.zip) |
-
-1. Unzip the release file into a folder
-2. Take the `plugins/sinai-dev-UnityExplorer` folder and place it in `BepInEx/plugins/`
-
-<i>Note: BepInEx 6 is obtainable via [builds.bepinex.dev](https://builds.bepinex.dev/projects/bepinex_be)</i>
-
-## MelonLoader
-
-| Release | IL2CPP | Mono |
-| ------- | ------ | ---- |
-| ML 0.6+  | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.MelonLoader.IL2CPP.CoreCLR.zip) | ✖️ |
-| ML 0.6(**ONLY 0.6 ALPHA BUILD, NOT BETA**)  | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.MelonLoader.IL2CPP.net6preview.zip) | ✖️ |
-| ML 0.5  | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.MelonLoader.IL2CPP.zip) | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.MelonLoader.Mono.zip) | 
-
-1. Unzip the release file into a folder
-2. Copy the DLL inside the `Mods` folder into your MelonLoader `Mods` folder
-3. Copy all of the DLLs inside the `UserLibs` folder into your MelonLoader `UserLibs` folder
-
-## Standalone
-
-| Il2CppInterop | Unhollower | Mono |
-| ------ | ------ | ---- |
-| ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.Standalone.IL2CPP.CoreCLR.zip)| ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.Standalone.IL2CPP.zip) | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.Standalone.Mono.zip) | 
-
-The standalone release can be used with any injector or loader of your choice, but it requires you to load the dependencies manually.
-
-1. Ensure the required libs are loaded - UniverseLib, HarmonyX and MonoMod. Take them from the [`UnityExplorer.Editor`](https://github.com/sinai-dev/UnityExplorer/releases/latest/download/UnityExplorer.Editor.zip) release if you need them.
-2. For IL2CPP, load Il2CppAssemblyUnhollower and start an [Il2CppAssemblyUnhollower runtime](https://github.com/knah/Il2CppAssemblyUnhollower#required-external-setup)
-2. Load the UnityExplorer DLL
-3. Create an instance of Unity Explorer with `UnityExplorer.ExplorerStandalone.CreateInstance();`
-4. Optionally subscribe to the `ExplorerStandalone.OnLog` event to handle logging if you wish
-
-## Unity Editor
-
-1. Download the [`UnityExplorer.Editor`](https://github.com/sinai-dev/UnityExplorer/releases/latest/download/UnityExplorer.Editor.zip) release.
-2. Install the package, either by using the Package Manager and importing the `package.json` file, or by manually dragging the folder into your `Assets` folder.
-3. Drag the `Runtime/UnityExplorer` prefab into your scene, or create a GameObject and add the `Explorer Editor Behaviour` script to it.
-
-# Common issues and solutions
-
-Although UnityExplorer should work out of the box for most Unity games, in some cases you may need to tweak the settings for it to work properly.
-
-To adjust the settings, open the config file:
-* BepInEx: `BepInEx\config\com.sinai.unityexplorer.cfg`
-* MelonLoader: `UserData\MelonPreferences.cfg`
-* Standalone: `sinai-dev-UnityExplorer\config.cfg`
-
-Try adjusting the following settings and see if it fixes your issues:
-* `Startup_Delay_Time` - increase to 5-10 seconds (or more as needed), can fix issues with UnityExplorer being destroyed or corrupted during startup.
-* `Disable_EventSystem_Override` - if input is not working properly, try setting this to `true`.
-* `Disable_Setup_Force_ReLoad_ManagedAssemblies` - if Mono game fails to resolve assembly dependencies at startup, try setting this to `true`(detail : yukieiji/UniverseLib#4).
-* `Bypass_UniverseLib_ICall` - If you have errors when inspecting Sprites or similar objects in some games, try setting this to `true`.
-
-If these fixes do not work, please create an issue in this repo and I'll do my best to look into it.
-
-# Features
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/sinai-dev/UnityExplorer/master/img/preview.png">
-    <img src="img/preview.png" />
-  </a>
-</p>
-
-### Inspector API
-
-If you want to inspect an object or Type from outside the C# console, use the `InspectorManager` class:
-
-**To inspect an object:**
-```csharp
-UnityExplorer.InspectorManager.Inspect(theObject);
+```text
+UnityExplorerCNEX/
+├─ cnex/                               ← CNEX 自有代码的唯一位置
+│  ├─ src/Cnex.Protocol/              纯 BCL：JSON / 长度帧 / 稳定错误码（net35 + net8）
+│  ├─ src/Cnex.Localization/          中文目录 + CJK 动态字体（net35）
+│  ├─ src/Cnex.Runtime/               独立 BepInEx 5 Mono 插件：网关/Actor/句柄/工具/审计
+│  ├─ src/Cnex.Bridge/                .NET 8 边车：中文 CLI + MCP stdio
+│  ├─ tests/Cnex.Protocol.Tests/      协议单测
+│  ├─ tests/Cnex.Bridge.Tests/        模拟网关驱动的 CLI/MCP 契约测试
+│  ├─ tests/UnityHost/                最小 Unity 2022.3 LTS Mono 测试工程
+│  └─ scripts/                        fail-fast 构建、测试宿主、真实 E2E 脚本
+├─ src/                               vendored 上游 UnityExplorer；仅保留极薄中文接入
+├─ UniverseLib/                       vendored 上游 PG/LGPL 依赖源码（含 central 显示钩子）
+├─ lib/                               上游/加载器/Unity 引用程序集
+├─ docs/                              需求、架构、AI 工作流、验证记录、上游来源
+├─ skills/unityexplorer-cnex/SKILL.md 给外部 AI 代理的中文操作技能
+└─ global.json                        固定 .NET SDK 10.0.403（允许更高 feature band）
 ```
 
-**To inspect a Type:**
-```cs
-UnityExplorer.InspectorManager.Inspect(typeof(SomeClass));
+单向依赖：`Cnex.Bridge → 回环协议；Cnex.Runtime → Cnex.Protocol；Cnex.Localization → Cnex.Protocol；UnityExplorer UI → Cnex.Localization`。`Cnex.Runtime` **不引用** UnityExplorer 主程序集或 Localization；`Cnex.Localization` 不知道 Runtime。详见 [架构文档](docs/architecture.zh-CN.md)。
+
+## 快速开始
+
+### 1. 构建
+
+前置：Windows、PowerShell 7、.NET SDK 10.0.4xx（`global.json` 固定 10.0.403）、可联网还原 NuGet。
+
+```powershell
+pwsh ./cnex/scripts/build-bie5.ps1
 ```
 
-### Object Explorer
+产物在 `Release/`（已加入 `.gitignore`）：
 
-* Use the <b>Scene Explorer</b> tab to traverse the active scenes, as well as the DontDestroyOnLoad and HideAndDontSave objects.
-  * The "HideAndDontSave" scene contains objects with that flag, as well as Assets and Resources which are not in any scene but behave the same way.
-  * You can use the Scene Loader to easily load any of the scenes in the build (may not work for Unity 5.X games)
-* Use the <b>Object Search</b> tab to search for Unity objects (including GameObjects, Components, etc), C# Singletons or Static Classes.
-  * Use the UnityObject search to look for any objects which derive from `UnityEngine.Object`, with optional filters
-  * The singleton search will look for any classes with a typical "Instance" field, and check it for a current value. This may cause unexpected behaviour in some IL2CPP games as we cannot distinguish between true properties and field-properties, so some property accessors will be invoked.
+- `Release/UnityExplorer.BepInEx5.Mono/plugins/sinai-dev-UnityExplorer/` 与同名 zip：6 个插件文件（`UnityExplorer.BIE5.Mono.dll`、`UniverseLib.Mono.dll`、`Cnex.Runtime.dll`、`Cnex.Localization.dll`、`Cnex.Protocol.dll`、`mcs.dll`）。
+- `Release/cnex-bridge/` 与 `Release/UnityExplorerCNEX.Bridge.zip`：中文 CLI/MCP 边车（需要 .NET 8 运行时可用的 Windows 环境）。
 
-### Inspector
+### 2. 安装进 BepInEx 5 Mono 游戏
 
-The inspector is used to see detailed information on objects of any type and manipulate their values, as well as to inspect C# Classes with static reflection.
+1. 先给游戏装 **BepInEx 5 x64**（已验证 `5.4.23.6`）。
+2. 把 `Release/UnityExplorer.BepInEx5.Mono.zip` 解压到游戏根目录（它与 BepInEx 根同级，包含 `plugins/sinai-dev-UnityExplorer/`）。
+3. 启动游戏。BepInEx 日志会看到：
 
-* The <b>GameObject Inspector</b> (tab prefix `[G]`) is used to inspect a `GameObject`, and to see and manipulate its Transform and Components.
-  * You can edit any of the input fields in the inspector (excluding readonly fields) and press <b>Enter</b> to apply your changes. You can also do this to the GameObject path as a way to change the GameObject's parent. Press the <b>Escape</b> key to cancel your edits.
-  * <i>note: When inspecting a GameObject with a Canvas, the transform controls may be overridden by the RectTransform anchors.</i>
-* The <b>Reflection Inspectors</b> (tab prefix `[R]` and `[S]`) are used for everything else
-  * Automatic updating is not enabled by default, and you must press Apply for any changes you make to take effect.
-  * Press the `▼` button to expand certain values such as strings, enums, lists, dictionaries, some structs, etc
-  * Use the filters at the top to quickly find the members you are looking for
-  * For `Texture2D`, `Image`, `Sprite` and `Material` objects, there is a `View Texture` button at the top of the inspector which lets you view the Texture(s) and save them as a PNG file. 
-  * For `AudioClip` objects there is a `Show Player` button which opens an audio player widget. For clips which are loaded as `DecompressOnLoad`, there is also a button to save them to a `.wav` file. 
+```text
+Loading [UnityExplorer CNEX Runtime 0.1.0]
+CNEX 运行时服务已启用（协议 v1，端口 <port>，AllowExperiments=True）...
+CNEX 会话发现文件：<data>\sessions\<pid>.json
+CNEX 审计日志：<data>\audit\audit.jsonl（已启用）
+```
 
-### C# Console
+屏幕右上角显示 `CNEX AI: LIVE [F8]` 按钮。默认 AI 试验工具全部可用；F8、点击按钮或 `cnex pause` 可立刻停手。
 
-* The C# Console uses the `Mono.CSharp.Evaluator` to define temporary classes or run immediate REPL code.
-* You can execute a script automatically on startup by naming it `startup.cs` and placing it in the `sinai-dev-UnityExplorer\Scripts\` folder (this folder will be created where you placed the DLL file).
-  * Also you can load/save/compile `cs` files under `sinai-dev-UnityExplorer\Scripts\` folder
-    * load : Pressing `Refresh`(renamed Reset) button and selecting dropdown your file name.
-    * save : Pressing `Compile` button and automatically saves the file with the file name selected in the dropdown
-* See the "Welcome" dropdown in the C# console menu for more detailed information.
+> **数据目录**：默认 `%LOCALAPPDATA%\UnityExplorerCNEX`。设置环境变量 `CNEX_DATA_DIR` 可覆盖会话发现/审计目录（游戏进程和边车必须用同一个值）。令牌只写在当前用户的发现文件中，不出现在日志和 `cnex sessions` 输出里。
 
-### Hook Manager
+### 3. 使用边车（CLI 与 MCP）
 
-* The Hooks panel allows you to hook methods at the click of a button for debugging purposes.
-  * Simply enter any class and hook the methods you want from the menu. 
-  * You can edit the source code of the generated hook with the "Edit Hook Source" button. Accepted method names are `Prefix` (which can return `bool` or `void`), `Postfix`, `Finalizer` (which can return `Exception` or `void`), and `Transpiler` (which must return `IEnumerable<HarmonyLib.CodeInstruction>`). You can define multiple patches if you wish.
+从 `Release/cnex-bridge/cnex.exe` 运行，或 `dotnet Release/cnex-bridge/cnex.dll`。可把它所在目录放进 `PATH`，或 MCP 配置里写绝对路径。
 
-### Mouse-Inspect
+```powershell
+cnex sessions                      # 列出发现文件中的游戏进程（默认 JSON；--human 中文表格）
+cnex doctor --pid 1234 --human     # 检查握手、暂停/试验能力、工具数
+cnex tools --pid 1234 --human      # 工具注册表（单一事实源）
+cnex call cnex_session_get --pid 1234 --pretty
+cnex call cnex_types_search --pid 1234 --args '{\"query\":\"TestHealth\",\"limit\":5}' --pretty
+cnex logs --pid 1234 --limit 20 --pretty
+cnex pause --pid 1234
+cnex resume --pid 1234
+```
 
-* The "Mouse Inspect" dropdown in the "Inspector" panel allows you to inspect objects under the mouse.
-  * <b>World</b>: uses Physics.Raycast to look for Colliders
-  * <b>UI</b>: uses GraphicRaycasters to find UI objects
+多于一个游戏会话时必须显式 `--pid`（不猜“最新进程”）。有多个 MCP 客户端时可加 `--new-session` 隔离逻辑会话。退出码：`0` 成功；`2` 用法/发现/连接错误；`3` 工具返回 `ok=false`。
 
-### Freecam
+MCP 客户端配置示例（stdio）：
 
-* UnityExplorer provides a basic Free Camera which you can control with your keyboard and mouse.
-* Unlike all other features of UnityExplorer, you can still use Freecam while UnityExplorer's menu is hidden.
-* Supports using the game's main Camera or a separate custom Camera.
-* See the Freecam panel for further instructions and details.
+```json
+{
+  "mcpServers": {
+    "unityexplorer-cnex": {
+      "command": "F:\\path\\to\\UnityExplorerCNEX\\Release\\cnex-bridge\\cnex.exe",
+      "args": ["mcp", "--pid", "1234"]
+    }
+  }
+}
+```
 
-### Clipboard
+MCP 支持 `initialize`、`tools/list`、`tools/call`、`ping`；标准输出只写 JSON-RPC，诊断只写 stderr。工具描述、标题、错误和本指南均为中文，代码符号/字段/工具名保持英文。给 AI 的操作模板见 [AI 工作流](docs/AI-WORKFLOW.zh-CN.md) 与 [技能文件](skills/unityexplorer-cnex/SKILL.md)。
 
-* The "Clipboard" panel allows you to see your current paste value, or clear it (resets it to `null`)
-  * Can copy the value from any member in a Reflection Inspector, Enumerable or Dictionary, and from the target of any Inspector tab
-  * Can paste values onto any member in a Reflection Inspector
-  * Non-parsable arguments in Method/Property Evaluators allow pasting values
-  * The C# Console has helper methods `Copy(obj)` and `Paste()` for accessing the Clipboard
+## P0 工具
 
-### Settings
+| 工具 | 作用 | 备注 |
+|---|---|---|
+| `cnex_session_get` | 游戏/Unity/插件/协议/暂停/队列/最新日志序号 | 先调用它以选对能力 |
+| `cnex_assemblies_list` | 已加载程序集，分页/过滤 | 不泄露令牌 |
+| `cnex_types_search` | 按名称/命名空间/程序集/基类/种类搜类型 | 默认排除编译器生成类型 |
+| `cnex_types_get` | 类型摘要 + 字段/属性/方法/构造函数签名 | 返回唯一定位的 `memberRef` |
+| `cnex_scenes_list` | 普通已加载场景 + DontDestroyOnLoad | 不含 HideAndDontSave 资产 |
+| `cnex_scenes_tree` | 场景根节点或某对象的直接子节点 | 默认隐藏 Explorer 自身 UI；分页一层下钻 |
+| `cnex_objects_search` | 按名称/typeId/场景/激活过滤搜 UnityEngine.Object | 默认只搜 GameObject |
+| `cnex_objects_get` | 对象摘要、路径、Transform、组件清单 | 活对象返回不透明句柄 |
+| `cnex_members_get` | 读字段/属性值，集合/字符串有界预览 | 属性 getter 会执行代码 |
+| `cnex_members_set` | 写字段/可写属性并读回，返回旧值/新值 | 立即生效，无自动撤销 |
+| `cnex_methods_invoke` | 调方法/构造/泛型方法，支持 out/ref | 异常结构化为 runtime_exception |
+| `cnex_eval_csharp` | 会话内持久 Mono.CSharp REPL，捕获值/stdout/stderr/编译器错误 | 需要运行时有 SRE；见下 |
+| `cnex_logs_tail` | 按递增序号、级别、关键字、来源读日志 | BepInEx + Unity 合并，去重 |
+| `cnex_handles_release` | 释放句柄 | 会话过期/退出自动清理 |
 
-* You can change the settings via the "Options" tab of the menu, or directly from the config file.
-  * BepInEx: `BepInEx\config\com.sinai.unityexplorer.cfg`
-  * MelonLoader: `UserData\MelonPreferences.cfg`
-  * Standalone `{DLL_location}\sinai-dev-UnityExplorer\config.cfg`
+**只读/代码工具**：`executesGameCode=true` 的工具为 `members_get`、`members_set`、`methods_invoke`、`eval_csharp`。配置 `AllowExperiments=false` 时，它们从 `tools/list` 消失且网关直接拒绝，只剩只读观察工具。
 
-# Building
+**句柄**：`o_...` 句柄在一个逻辑会话内有效；CLI 连续调用通过 `%data%\bridge\cli-sessions.json` 恢复逻辑会话，MCP 一个连接一个会话。会话默认 30 分钟空闲过期（TTL 滑动），对象销毁/场景卸载返回 `stale_handle`。不要跨游戏重启复用句柄。
 
-1. Run the `build.ps1` powershell script to build UnityExplorer. Releases are found in the `Release` folder.
+## 权限、安全与可见性
 
-Building individual configurations from your IDE is fine, though note that the intial build process builds into `Release/<version>/...` instead of the subfolders that the powershell script uses. Batch building is not currently supported with the project.
+- 默认 `AllowExperiments=true`（本地开发工具定位），**无逐次确认**。写入/`invoke`/`eval` 直接执行，可能改存档或崩溃游戏；请在可重启、有备份的离线测试环境使用。本项目不实现反作弊绕过，也不适用于未授权线上环境。
+- 网关仅监听 `127.0.0.1` 临时端口；每进程随机 256-bit 令牌；帧长度、请求体、深度、队列和结果均有上限；错误令牌在握手时被拒绝。它不是沙箱：同一用户下能读取发现文件的本地进程本身就可注入/调试。
+- 一键停手：F8、右上角 `CNEX AI` 按钮、`cnex pause/resume`。暂停后新工具调用立即返回 `permission_denied`；已开始执行的代码无法被主线程安全中止（timeout 的 `meta.execution` 会说明）。
+- BepInEx 配置（`BepInEx/config/com.unityexplorer.cnex.runtime.cfg`）：`Enabled`、`AllowExperiments`、`PauseHotkey`（默认 F8）、`ShowStatusOverlay`。
+- 本地审计：`<data>\audit\audit.jsonl`（异步、有界、2 MiB 轮转），记录工具名/关键参数/耗时/状态/是否执行代码，不抄写结果负载。审计不等于完整请求日志。
+- PowerShell 里的非 ASCII 工具参数用 `--args-file <UTF8 JSON>` 或由 PowerShell 变量传递最稳妥。
 
-# Acknowledgments
+## 验证
 
-* [ManlyMarco](https://github.com/ManlyMarco) for [Runtime Unity Editor](https://github.com/ManlyMarco/RuntimeUnityEditor) \[[license](THIRDPARTY_LICENSES.md#runtimeunityeditor-license)\], the ScriptEvaluator from RUE's REPL console was used as the base for UnityExplorer's C# console.
-* [Geoffrey Horsington](https://github.com/ghorsington) for [mcs-unity](https://github.com/sinai-dev/mcs-unity) \[no license\], used as the `Mono.CSharp` reference for the C# Console.
+```powershell
+# 1) 协议层：JSON/Unicode/转义/深度/帧大小/截断
+dotnet run --project ./cnex/tests/Cnex.Protocol.Tests/Cnex.Protocol.Tests.csproj -c Release
+# 2) 边车：模拟网关协议的 CLI/MCP 契约（不依赖 Unity）
+dotnet run --project ./cnex/tests/Cnex.Bridge.Tests/Cnex.Bridge.Tests.csproj -c Release
+# 3) 构建最小 Unity 2022.3 LTS Mono 测试宿主（需本机 Unity 编辑器）
+pwsh ./cnex/scripts/build-test-host.ps1 -UnityPath 'F:\unity2022o\Editor\Unity.exe' -BepInExZip '.\path\BepInEx_win_x64_5.4.23.6.zip'
+# 4) 真实宿主 E2E：启动玩家进程 → CLI/MCP 读写/调用/求值/日志/暂停/错误/退出
+pwsh ./cnex/scripts/run-bie5-e2e.ps1 -SkipBuild
+```
 
-### Disclaimer
+本次 P0 在本机实际通过：协议测试 9 项、边车契约 9 项、真实宿主 E2E 56 项（包括中文 UI 文本/字体、错令牌拒绝、缺参/失效句柄、C# 编译与应用异常、暂停恢复、MCP 调用、优雅退出清理）。详细环境、命令和未覆盖项见 [P0 验收记录](docs/validation/P0-acceptance.md)。
 
-UnityExplorer is in no way associated with Unity Technologies. "Unity", Unity logos, and other Unity trademarks are trademarks or registered trademarks of Unity Technologies or its affiliates in the U.S. and elsewhere.
+### Unity / Mono 运行时说明
+
+- **主验收宿主：Unity 2022.3.62f3 Windows x64 Mono + BepInEx 5.4.23.6**：`Supports SRE: True`，全部工具包括 `cnex_eval_csharp` 可用。
+- Unity 2019.4.41f2 观察到 `Supports SRE: False`：网关/结构化只读与写/调用工具可用，但动态汇编不可用；`cnex_eval_csharp` 返回 `unsupported` 并提示改用 `members_set`/`methods_invoke`，不会崩溃。
+- 只验收 BepInEx 5 Mono；其他上游构建配置保留在仓库但不属于 CNEX 支持面。
+
+## 已知限制（P0 之后）
+
+- 中文 UI/IME 的**人工窗口走查**尚未自动化（E2E 已验证中文字体被选中、189 条译文加载、UIFactory 钩子和实际 UGUI 文本为中文；无图形批处理不能替代真实系统输入法/最长文案逐屏检查）。
+- 中文字体目前使用 Windows 已装动态字体链，不随发布包再分发字体；无 CJK 字体的系统需要后续附带开放许可字体包。
+- `cnex_eval_csharp` 依赖宿主 Mono 的 Reflection.Emit/SRE；目标游戏若不支持，请使用结构化的 `methods_invoke` 等工具。
+- 部分长尾 UI 文案/配置说明/动态模板仍是英文；主流程、面板名、按钮、配置名和主要状态已中文化。
+- 首版不做 Hook 管理工具、快照/差异、对象创建专用工具、报告导出或自动撤销；不内置反编译器、不生成/编译/部署 Mod。
+- 手动重启用 `--pid`；默认 TTL 30 分钟内有效句柄会在过期后返回 `stale_handle`，重新查询即可。
+
+## 上游、许可与致谢
+
+本项目是独立仓库，包含并修改了 yukieiji UnityExplorer 4.13.6（GPLv3）与固定提交的 UniverseLib（LGPLv2.1）源码；详见 [上游来源](docs/upstream.md)、`LICENSE`、`THIRDPARTY_LICENSES.md`、`UniverseLib/LICENSE`。CNEX 自有代码同样按 GPLv3 发布以保持整体兼容。感谢 [sinai-dev/UnityExplorer](https://github.com/sinai-dev/UnityExplorer)、[yukieiji/UnityExplorer](https://github.com/yukieiji/UnityExplorer)、[yukieiji/UniverseLib](https://github.com/yukieiji/UniverseLib) 与 BepInEx/Harmony 社区。
