@@ -76,7 +76,7 @@ namespace UnityExplorer.Cnex.Runtime.Tools
         {
             if (policy.Paused)
                 return ToolResult.Failure(CnexErrorCodes.PermissionDenied, "CNEX AI 运行时服务已暂停。请按暂停快捷键或恢复后再试。");
-            if (descriptor.ExecutesGameCode && !policy.AllowExperiments)
+            if ((descriptor.ExecutesGameCode || descriptor.MutatesState) && !policy.AllowExperiments)
                 return ToolResult.Failure(CnexErrorCodes.PermissionDenied, "当前配置禁止 AI 试验类工具（AllowExperiments=false）。");
 
             if (timeoutMs < 100) timeoutMs = 100;
@@ -164,7 +164,7 @@ namespace UnityExplorer.Cnex.Runtime.Tools
         {
             if (policy.Paused)
                 return ToolResult.Failure(CnexErrorCodes.PermissionDenied, "CNEX AI 运行时服务已暂停。");
-            if (work.Tool.ExecutesGameCode && !policy.AllowExperiments)
+            if ((work.Tool.ExecutesGameCode || work.Tool.MutatesState) && !policy.AllowExperiments)
                 return ToolResult.Failure(CnexErrorCodes.PermissionDenied, "当前配置禁止 AI 试验类工具（AllowExperiments=false）。");
 
             try

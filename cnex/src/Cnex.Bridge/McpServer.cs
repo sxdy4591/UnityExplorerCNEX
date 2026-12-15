@@ -15,7 +15,7 @@ namespace UnityExplorer.Cnex.Bridge
     public sealed class McpServer
     {
         public const string ServerName = "unityexplorer-cnex";
-        public const string ServerVersion = "0.1.0";
+        public const string ServerVersion = "0.2.0";
         private static readonly string[] SupportedProtocolVersions = { "2025-06-18", "2025-03-26", "2024-11-05" };
 
         private readonly int? pinnedPid;
@@ -346,8 +346,9 @@ namespace UnityExplorer.Cnex.Bridge
                 string title = tool["title"]?.GetValue<string>() ?? name;
                 string description = tool["description"]?.GetValue<string>() ?? "";
                 bool executes = tool["executesGameCode"]?.GetValue<bool>() ?? false;
-                var annotations = new JsonObject { ["readOnlyHint"] = !executes };
-                if (executes) annotations["destructiveHint"] = true;
+                bool mutates = tool["mutatesState"]?.GetValue<bool>() ?? false;
+                var annotations = new JsonObject { ["readOnlyHint"] = !(executes || mutates) };
+                if (executes || mutates) annotations["destructiveHint"] = true;
                 array.Add(new JsonObject
                 {
                     ["name"] = name,

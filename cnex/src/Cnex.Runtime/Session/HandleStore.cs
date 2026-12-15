@@ -92,7 +92,10 @@ namespace UnityExplorer.Cnex.Runtime.Session
 
             // Unity's overloaded null check detects destroyed native objects.
             var unityObject = entry.Target as UnityEngine.Object;
-            if (unityObject != null && unityObject == null)
+            // The first check must be reference equality: after Unity destroys a native object the
+            // managed wrapper still exists, and its overloaded == reports null. Writing
+            // `unityObject != null && unityObject == null` would always be false.
+            if (!ReferenceEquals(unityObject, null) && unityObject == null)
             {
                 lock (sync)
                 {

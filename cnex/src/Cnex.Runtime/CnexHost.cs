@@ -3,6 +3,7 @@ using System.IO;
 using BepInExLogger = BepInEx.Logging.Logger;
 using UnityEngine;
 using UnityExplorer.Cnex.Runtime.Logging;
+using UnityExplorer.Cnex.Runtime.Analysis;
 using UnityExplorer.Cnex.Runtime.Session;
 using UnityExplorer.Cnex.Runtime.Tools;
 using UnityExplorer.Cnex.Runtime.Transport;
@@ -15,7 +16,7 @@ namespace UnityExplorer.Cnex.Runtime
     /// </summary>
     public sealed class CnexHost : IDisposable
     {
-        public const string Version = "0.1.0";
+        public const string Version = "0.2.0";
 
         public CnexHostOptions Options { get; private set; }
         public RuntimePolicy Policy { get; private set; }
@@ -23,6 +24,7 @@ namespace UnityExplorer.Cnex.Runtime
         public AuditLog Audit { get; private set; }
         public SessionManager Sessions { get; private set; }
         public ToolRegistry Tools { get; private set; }
+        public TraceService Traces { get; private set; }
         public MainThreadDispatcher Dispatcher { get; private set; }
         public GatewayServer Gateway { get; private set; }
         public string AuditPath { get; private set; }
@@ -62,6 +64,7 @@ namespace UnityExplorer.Cnex.Runtime
                 AuditPath = Path.Combine(Path.Combine(Options.DataDirectory, "audit"), "audit.jsonl");
                 Audit = new AuditLog(AuditPath, Options.AuditEnabled);
                 Tools = P0Tools.CreateRegistry();
+                Traces = new TraceService();
                 Dispatcher = new MainThreadDispatcher(this, Tools, Policy, Audit,
                     Options.MaxQueue, Options.MaxToolsPerTick, Options.TimeBudgetMs);
                 Gateway = new GatewayServer(this);
@@ -164,6 +167,10 @@ namespace UnityExplorer.Cnex.Runtime
             var gateway = Gateway;
             Gateway = null;
             if (gateway != null) { try { gateway.Stop(); } catch { } }
+
+            var traces = Traces;
+            Traces = null;
+            if (traces != null) { try { traces.Dispose(); } catch { } }
 
             if (logListener != null)
             {

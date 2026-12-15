@@ -15,6 +15,7 @@ namespace UnityExplorer.Cnex.Runtime.Tools
         public JsonObject InputSchema { get; private set; }
         public JsonObject OutputSchema { get; private set; }
         public bool ExecutesGameCode { get; private set; }
+        public bool MutatesState { get; private set; }
         public int DefaultTimeoutMs { get; private set; }
         public int MaxTimeoutMs { get; private set; }
         public ToolHandler Handler { get; private set; }
@@ -29,7 +30,8 @@ namespace UnityExplorer.Cnex.Runtime.Tools
             int defaultTimeoutMs = 15000,
             int maxTimeoutMs = 60000,
             string version = "1.0",
-            JsonObject outputSchema = null)
+            JsonObject outputSchema = null,
+            bool mutatesState = false)
         {
             if (string.IsNullOrEmpty(name)) throw new ArgumentException("工具名不能为空。", "name");
             if (handler == null) throw new ArgumentNullException("handler");
@@ -41,6 +43,7 @@ namespace UnityExplorer.Cnex.Runtime.Tools
             OutputSchema = outputSchema ?? Schemas.Object(null);
             Handler = handler;
             ExecutesGameCode = executesGameCode;
+            MutatesState = mutatesState;
             DefaultTimeoutMs = defaultTimeoutMs;
             MaxTimeoutMs = Math.Max(defaultTimeoutMs, maxTimeoutMs);
         }
@@ -55,6 +58,7 @@ namespace UnityExplorer.Cnex.Runtime.Tools
                 .Set("inputSchema", InputSchema)
                 .Set("outputSchema", OutputSchema)
                 .Set("executesGameCode", ExecutesGameCode)
+                .Set("mutatesState", MutatesState)
                 .Set("defaultTimeoutMs", DefaultTimeoutMs)
                 .Set("maxTimeoutMs", MaxTimeoutMs);
         }

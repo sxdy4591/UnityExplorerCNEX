@@ -34,7 +34,7 @@ namespace UnityExplorer.Cnex.Runtime.Tools
             for (int i = 0; i < names.Count; i++)
             {
                 var descriptor = byName[names[i]];
-                if (!allowExperiments && descriptor.ExecutesGameCode) continue;
+                if (!allowExperiments && (descriptor.ExecutesGameCode || descriptor.MutatesState)) continue;
                 arr.Add(descriptor.ToJson());
             }
             return arr;

@@ -15,6 +15,10 @@ namespace UnityExplorer.Cnex.Runtime.Tools
             new ObjectTools(registry, typeIndex).RegisterAll();
             new MemberTools(registry, typeIndex).RegisterAll();
             EvalTools.Register(registry);
+            UiTools.Register(registry);
+            new CollectionTools(registry, typeIndex).RegisterAll();
+            new CodeTools(registry, typeIndex).RegisterAll();
+            new ActionTools(registry, typeIndex).RegisterAll();
             return registry;
         }
     }

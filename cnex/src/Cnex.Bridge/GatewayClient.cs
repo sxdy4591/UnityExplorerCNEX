@@ -77,7 +77,7 @@ namespace UnityExplorer.Cnex.Bridge
                 ["type"] = "hello",
                 ["protocol"] = FrameCodec.ProtocolVersion,
                 ["token"] = info.Token,
-                ["client"] = new JsonObject { ["name"] = "cnex-bridge/0.1.0" },
+                ["client"] = new JsonObject { ["name"] = "cnex-bridge/0.2.0" },
             };
             if (!string.IsNullOrEmpty(resumeSessionId)) hello["sessionId"] = resumeSessionId;
             FrameCodec.WriteFrame(stream, hello.ToJsonString());

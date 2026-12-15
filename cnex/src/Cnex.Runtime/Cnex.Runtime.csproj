@@ -29,5 +29,9 @@
       <HintPath>..\..\..\lib\net35\mcs.dll</HintPath>
       <Private>true</Private>
     </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>..\..\..\UnityEditorPackage\Runtime\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 </Project>

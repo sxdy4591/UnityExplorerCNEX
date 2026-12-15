@@ -47,7 +47,7 @@ namespace UnityExplorer.Cnex.Runtime.Values
             if (value == null) return null;
 
             var unityObject = value as UnityEngine.Object;
-            if (unityObject != null)
+            if (!ReferenceEquals(unityObject, null))
             {
                 if (unityObject == null) return null; // destroyed native object
                 return Reference(unityObject, unityObject.GetType(), context);
@@ -161,7 +161,7 @@ namespace UnityExplorer.Cnex.Runtime.Values
                 else
                 {
                     var unityObject = target as UnityEngine.Object;
-                    if (unityObject != null) obj.Set("name", unityObject.name);
+                    if (!ReferenceEquals(unityObject, null) && unityObject != null) obj.Set("name", unityObject.name);
                 }
             }
             if (target is IEnumerable && !(target is string) && !(target is IList) && !(target is IDictionary))
