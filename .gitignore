@@ -355,18 +355,13 @@ MigrationBackup/
 /UnityEditorPackage/Runtime/UniverseLib.Mono.dll
 /UnityEditorPackage/Runtime/UnityExplorer.STANDALONE.Mono.dll
 
-# CNEX test host: keep Unity-generated metadata and package manifest for reproducible builds.
-!cnex/tests/UnityHost/**/*.meta
-!cnex/tests/UnityHost/Packages/manifest.json
-!cnex/tests/UnityHost/Packages/packages-lock.json
-
 # CNEX local runtime/session data
 .runtime-data/
 
 # Local reference assemblies / native-modding binaries are NEVER redistributed in this repository.
 # They are supplied from the user's own Unity/BepInEx installation or from the pinned upstream checkouts.
-# See docs/references.md and cnex/scripts/prepare-references.ps1. The files remain available locally
-# for this working copy, but Git must not track or publish them.
+# See README.md (build section). The files remain available locally for this working copy,
+# but Git must not track or publish them.
 /lib/
 /UniverseLib/lib/
 /UnityEditorPackage/Runtime/*.dll

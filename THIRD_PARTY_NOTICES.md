@@ -9,7 +9,7 @@ UnityExplorerCNEX 本体按 **GPL-3.0** 发布，完整许可为根目录 `LICEN
 | UnityExplorer（yukieiji fork，基于 sinai-dev） | 4.13.6，commit `a96f3519b60f3ab1907566a1a87f288617f4d5e9`；<https://github.com/yukieiji/UnityExplorer> | GPL-3.0；根目录 `LICENSE` |
 | UniverseLib | commit `0a84d9eedcd6e497e4b20b1e14716de9314f0712`；<https://github.com/yukieiji/UniverseLib> | LGPL-2.1；`UniverseLib/LICENSE` |
 
-本仓库对上述上游的修改及日期见 `CHANGES.md`；修改过的文件头也带有依据 GPL-3.0 第 5(a) 条的变更声明。
+本仓库对上述上游的修改日期与范围见 `README.md` 的许可/修改声明一节；修改过的文件头也带有依据 GPL-3.0 第 5(a) 条的变更声明。
 
 ## 随游戏内插件包分发的组件
 
@@ -29,11 +29,11 @@ MIT 许可允许在保留版权与许可声明的前提下使用、修改和再�
 | 组件 | 说明 |
 |---|---|
 | BepInEx 5 | 由使用者从官方发行渠道安装；通常为 LGPL-2.1，版权归 BepInEx 贡献者。见 <https://github.com/BepInEx/BepInEx> |
-| Unity 引擎及编辑器托管程序集 | 版权归 Unity Technologies；本仓库不提交、不发布这些引用 DLL。构建前由使用者从自己的 Unity/BepInEx 安装取得，见 `docs/references.md` |
+| Unity 引擎及编辑器托管程序集 | 版权归 Unity Technologies；本仓库不提交、不发布这些引用 DLL。构建前由使用者从自己的 Unity/BepInEx 安装取得，见 `README.md` 的“从源码构建” |
 | ILRepack、ILSpy 等构建/开发工具 | 仅在开发者本机使用，不随用户发布包分发；请遵循各自许可证 |
 
 ## 不再随仓库提交的引用程序集
 
-`lib/`、`UniverseLib/lib/`、`UnityEditorPackage/Runtime/*.dll` 是本地引用缓存，已加入 `.gitignore`，并从 Git 历史中清理。它们用于让持有相应 Unity/BepInEx 授权的开发者在本机构建，不代表本项目有权公开再分发它们。详见 `docs/references.md`。
+`lib/`、`UniverseLib/lib/`、`UnityEditorPackage/Runtime/*.dll` 是本地引用缓存，已加入 `.gitignore`，并从 Git 历史中清理。它们用于让持有相应 Unity/BepInEx 授权的开发者在本机构建，不代表本项目有权公开再分发它们。详见 `README.md` 的“从源码构建”一节。
 
 本文件是工程侧合规整理，不构成法律意见；正式公开分发前请对实际打包内容做独立复核。
