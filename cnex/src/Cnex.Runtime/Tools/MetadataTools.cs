@@ -117,7 +117,7 @@ namespace UnityExplorer.Cnex.Runtime.Tools
             {
                 Type type = all[i];
                 string fullName = type.FullName ?? type.Name;
-                if (!includeCompilerGenerated && ReflectionHelpers.IsCompilerGeneratedName(fullName)) continue;
+                if (!includeCompilerGenerated && (ReflectionHelpers.IsCompilerGeneratedName(type.Name) || ReflectionHelpers.IsCompilerGeneratedName(fullName))) continue;
                 if (!string.IsNullOrEmpty(query) &&
                     fullName.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0 &&
                     type.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0) continue;

@@ -51,6 +51,7 @@ namespace UnityExplorer.Cnex.Runtime.Tools
                 .Set("parentRef", Schemas.StringProp("可选：从该 GameObject（或组件所属 GameObject）向下取直接子对象；给出时忽略 scene。"))
                 .Set("includeComponents", Schemas.BoolProp("是否在节点中附带组件类型名（轻量），默认 true。"))
                 .Set("includeComponentRefs", Schemas.BoolProp("是否为每个组件额外分配句柄并返回引用，默认 false。"))
+                .Set("includeExplorerObjects", Schemas.BoolProp("是否包含 UnityExplorer/UniverseLib/BepInEx 自身对象，默认 false。"))
                 .Set("limit", Schemas.IntProp("每页直接子节点数，默认 50，最大 100。"))
                 .Set("cursor", Schemas.StringProp("上一页返回的 nextCursor。"));
             registry.Register(new ToolDescriptor(
@@ -101,6 +102,7 @@ namespace UnityExplorer.Cnex.Runtime.Tools
             string parentRef = ToolArgs.String(args, "parentRef", false, null);
             bool includeComponents = ToolArgs.Bool(args, "includeComponents", true);
             bool includeRefs = ToolArgs.Bool(args, "includeComponentRefs", false);
+            bool includeExplorer = ToolArgs.Bool(args, "includeExplorerObjects", false);
             int limit = ToolArgs.Int(args, "limit", 50, 1, 100);
             int offset = ToolArgs.Offset(args);
 
@@ -128,6 +130,8 @@ namespace UnityExplorer.Cnex.Runtime.Tools
                 children.AddRange(GetRootGameObjects(entry.Scene, entry.Special));
             }
 
+            if (!includeExplorer)
+                children.RemoveAll(IsExplorerOwned);
             children.Sort((a, b) => a.transform.GetSiblingIndex().CompareTo(b.transform.GetSiblingIndex()));
             int total = children.Count;
             int end = Math.Min(total, offset + limit);
@@ -393,8 +397,20 @@ namespace UnityExplorer.Cnex.Runtime.Tools
                 if (!scene.IsValid() || !scene.isLoaded) continue;
                 entries.Add(new SceneEntry { Scene = scene, SceneId = SceneId(scene), Special = false });
             }
-            var ddol = new Scene { m_Handle = DontDestroyHandle };
-            entries.Add(new SceneEntry { Scene = ddol, SceneId = "dont-destroy-on-load", Special = true });
+            // Do not synthesize a Scene via its private m_Handle field (Mono enforces field access at
+            // runtime). Any live DontDestroyOnLoad object carries the real special Scene value.
+            UnityEngine.Object[] all = Resources.FindObjectsOfTypeAll(typeof(GameObject));
+            for (int i = 0; i < all.Length; i++)
+            {
+                var go = all[i] as GameObject;
+                if (go == null) continue;
+                Scene candidate = go.scene;
+                if (candidate.IsValid() && candidate.handle == DontDestroyHandle)
+                {
+                    entries.Add(new SceneEntry { Scene = candidate, SceneId = "dont-destroy-on-load", Special = true });
+                    break;
+                }
+            }
             return entries;
         }
 

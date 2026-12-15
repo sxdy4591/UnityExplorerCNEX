@@ -21,9 +21,12 @@ namespace UnityExplorer.Cnex.Runtime
 
         public CnexHostOptions()
         {
-            DataDirectory = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "UnityExplorerCNEX");
+            string overrideDir = Environment.GetEnvironmentVariable("CNEX_DATA_DIR");
+            DataDirectory = !string.IsNullOrEmpty(overrideDir)
+                ? overrideDir
+                : Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "UnityExplorerCNEX");
         }
     }
 }

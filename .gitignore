@@ -359,3 +359,7 @@ MigrationBackup/
 !cnex/tests/UnityHost/**/*.meta
 !cnex/tests/UnityHost/Packages/manifest.json
 !cnex/tests/UnityHost/Packages/packages-lock.json
+
+# CNEX local runtime/session data
+.runtime-data/
+

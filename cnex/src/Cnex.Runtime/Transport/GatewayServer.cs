@@ -251,6 +251,14 @@ namespace UnityExplorer.Cnex.Runtime.Transport
                     .With("allowExperiments", host.Policy.AllowExperiments)
                     .With("count", tools.Count);
             }
+            else if (method == "session.setPaused")
+            {
+                bool paused;
+                try { paused = Json.GetBool(p, "paused", host.Policy.Paused); }
+                catch (FormatException ex) { return BuildResponse(rawId, ToolResult.Failure(CnexErrorCodes.InvalidArgument, ex.Message)); }
+                host.SetPaused(paused);
+                outcome = ToolResult.Success(new JsonObject().Set("paused", host.Policy.Paused));
+            }
             else if (method == "tools.call")
             {
                 outcome = HandleToolCall(session, p, numericId);

@@ -47,8 +47,13 @@ namespace UnityExplorer.Cnex.Runtime.Tools
                           .Set("exceptionMessage", outcome.Error.Message);
                     if (!string.IsNullOrEmpty(outcome.Error.StackTrace))
                         detail.Set("stackTrace", Clip(outcome.Error.StackTrace, 4000, ctx, "stackTrace"));
-                    var error = ToolResult.Failure(CnexErrorCodes.RuntimeException,
-                        "C# 执行异常：" + outcome.Error.GetType().Name + "：" + outcome.Error.Message, detail);
+                    bool noDynamicCode = outcome.Error is PlatformNotSupportedException;
+                    var error = ToolResult.Failure(
+                        noDynamicCode ? CnexErrorCodes.Unsupported : CnexErrorCodes.RuntimeException,
+                        noDynamicCode
+                            ? "当前 Unity/Mono 运行时不支持动态程序集（System.Reflection.Emit 不可用），无法执行 cnex_eval_csharp。可改用 cnex_methods_invoke / cnex_members_set，或使用支持 SRE 的 Mono 宿主。"
+                            : "C# 执行异常：" + outcome.Error.GetType().Name + "：" + outcome.Error.Message,
+                        detail);
                     AddTruncation(error, ctx);
                     error.With("executesGameCode", true);
                     return error;

@@ -117,6 +117,12 @@ namespace UnityExplorer.Cnex.Runtime
             else Pause();
         }
 
+        public void SetPaused(bool paused)
+        {
+            if (paused) Pause();
+            else Resume();
+        }
+
         public void SetAllowExperiments(bool allow)
         {
             if (Policy == null) return;

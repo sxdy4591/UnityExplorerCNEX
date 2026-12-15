@@ -16,12 +16,17 @@ namespace UnityExplorer.Cnex.Runtime.Logging
         {
             if (ring == null || eventArgs == null) return;
             string source = "bepinex";
+            string sourceName = null;
             try
             {
-                if (eventArgs.Source != null && !string.IsNullOrEmpty(eventArgs.Source.SourceName))
-                    source = "bepinex:" + eventArgs.Source.SourceName;
+                if (eventArgs.Source != null) sourceName = eventArgs.Source.SourceName;
+                if (!string.IsNullOrEmpty(sourceName))
+                    source = "bepinex:" + sourceName;
             }
             catch { }
+            // BepInEx's "Unity Log" listener is a bridge for UnityEngine.Debug output. CNEX already
+            // receives that source directly (with stack trace), so skip it here to avoid duplicate entries.
+            if (string.Equals(sourceName, "Unity Log", System.StringComparison.OrdinalIgnoreCase)) return;
             ring.Add(eventArgs.Level.ToString(), source, eventArgs.Data == null ? string.Empty : eventArgs.Data.ToString(), null);
         }
 
