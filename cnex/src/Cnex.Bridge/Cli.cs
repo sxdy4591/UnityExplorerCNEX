@@ -237,11 +237,14 @@ namespace UnityExplorer.Cnex.Bridge
 
         private static int Mcp(ParsedCommand cmd, TextReader input, TextWriter stdout, TextWriter stderr)
         {
-            GameSessionInfo info = SessionDiscovery.Resolve(CommandLine.OptionalInt(cmd, "pid"));
-            using GatewayClient client = OpenClient(info, cmd);
-            if (cmd.HasFlag("verbose"))
-                stderr.WriteLine($"CNEX MCP 已连接 PID {info.Pid}（{info.ProductName}，Unity {info.UnityVersion}）。");
-            var server = new McpServer(client, info, stderr);
+            // Do not require a running game at MCP startup. DSH mounts this server once at profile start;
+            // it reports an empty tool list while disconnected and pushes tools/list_changed when a game appears.
+            var server = new McpServer(
+                CommandLine.OptionalInt(cmd, "pid"),
+                cmd.Value("session"),
+                cmd.HasFlag("new-session"),
+                cmd.HasFlag("verbose"),
+                stderr);
             return server.Run(input, stdout);
         }
 
@@ -347,6 +350,7 @@ namespace UnityExplorer.Cnex.Bridge
                     break;
                 case "mcp":
                     o.WriteLine("用法：cnex mcp [--pid N] [--session id | --new-session] [--verbose]");
+                    o.WriteLine("服务器可先于游戏启动：无游戏时工具列表为空，唯一 CNEX 游戏出现后自动连接并发送 tools/list_changed；多游戏时用 --pid 固定目标。");
                     o.WriteLine("MCP 配置示例（Windows）：");
                     o.WriteLine("  {\"command\":\"cnex\",\"args\":[\"mcp\",\"--pid\",\"1234\"]}");
                     o.WriteLine("stdout 专用于 JSON-RPC 协议；诊断信息只写 stderr。");

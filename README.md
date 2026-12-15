@@ -54,7 +54,7 @@ pwsh ./cnex/scripts/build-bie5.ps1
 ### 2. 安装进 BepInEx 5 Mono 游戏
 
 1. 先给游戏装 **BepInEx 5 x64**（已验证 `5.4.23.6`）。
-2. 把 `Release/UnityExplorer.BepInEx5.Mono.zip` 解压到游戏根目录（它与 BepInEx 根同级，包含 `plugins/sinai-dev-UnityExplorer/`）。
+2. 解压 `Release/UnityExplorer.BepInEx5.Mono.zip`，把其中的 `plugins/sinai-dev-UnityExplorer/` 整个复制到游戏的 `BepInEx/plugins/` 下（最终路径类似 `<游戏根>\BepInEx\plugins\sinai-dev-UnityExplorer\UnityExplorer.BIE5.Mono.dll`）。
 3. 启动游戏。BepInEx 日志会看到：
 
 ```text
@@ -98,7 +98,29 @@ MCP 客户端配置示例（stdio）：
 }
 ```
 
-MCP 支持 `initialize`、`tools/list`、`tools/call`、`ping`；标准输出只写 JSON-RPC，诊断只写 stderr。工具描述、标题、错误和本指南均为中文，代码符号/字段/工具名保持英文。给 AI 的操作模板见 [AI 工作流](docs/AI-WORKFLOW.zh-CN.md) 与 [技能文件](skills/unityexplorer-cnex/SKILL.md)。
+**边车可先于游戏启动**：`cnex mcp` 在没有游戏时返回空工具列表，启动唯一一个已加载 CNEX 的游戏后会自动连接并发送 `notifications/tools/list_changed`，DSH 等 MCP 客户端无需重启；多个游戏同时运行时请给 DSH 的命令加 `--pid`。MCP 支持 `initialize`、`tools/list`、`tools/call`、`ping`；标准输出只写 JSON-RPC，诊断只写 stderr。
+
+**DSH 作为 MCP 服务之一**：先把 `Release\cnex-bridge\` 整个复制到一个不会被构建覆盖的稳定目录（例如 `C:\Tools\cnex-mcp\`；不要直接指向 `Release\cnex-bridge`，DSH 运行时该 exe 被占用，之后重建发布包会因文件被锁而失败），然后在 Windows 桌面 profile 的 `cordis.patch.yml` 加入 `@deepseek-ai/dsh-mcp-manager/server` 独立行（不覆盖已有服务器）：
+
+```yaml
+- insert:
+    - id: mcp-server-unityexplorer-cnex
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      config:
+        serverName: cnex
+        transport: stdio
+        command: 'C:\Tools\cnex-mcp\cnex.exe'
+        args: ['mcp']
+        startupTimeoutMs: 15000
+        toolCallTimeoutMs: 120000
+        reconnect:
+          enabled: true
+          initialDelayMs: 500
+          maxDelayMs: 30000
+          maxAttempts: 10
+```
+
+DSH 中工具以 `mcp__cnex__cnex_*` 暴露（如 `mcp__cnex__cnex_session_get`）。工具描述、标题、错误和本指南均为中文，代码符号/字段/工具名保持英文。给 AI 的操作模板见 [AI 工作流](docs/AI-WORKFLOW.zh-CN.md) 与 [技能文件](skills/unityexplorer-cnex/SKILL.md)。
 
 ## P0 工具
 
@@ -145,12 +167,12 @@ pwsh ./cnex/scripts/build-test-host.ps1 -UnityPath 'F:\unity2022o\Editor\Unity.e
 pwsh ./cnex/scripts/run-bie5-e2e.ps1 -SkipBuild
 ```
 
-本次 P0 在本机实际通过：协议测试 9 项、边车契约 9 项、真实宿主 E2E 56 项（包括中文 UI 文本/字体、错令牌拒绝、缺参/失效句柄、C# 编译与应用异常、暂停恢复、MCP 调用、优雅退出清理）。详细环境、命令和未覆盖项见 [P0 验收记录](docs/validation/P0-acceptance.md)。
+本次 P0 在本机实际通过：协议测试 9 项、边车契约 10 项、真实宿主 E2E 56 项（包括中文 UI 文本/字体、错令牌拒绝、缺参/失效句柄、C# 编译与应用异常、暂停恢复、MCP 调用、优雅退出清理）。详细环境、命令和未覆盖项见 [P0 验收记录](docs/validation/P0-acceptance.md)。
 
 ### Unity / Mono 运行时说明
 
 - **主验收宿主：Unity 2022.3.62f3 Windows x64 Mono + BepInEx 5.4.23.6**：`Supports SRE: True`，全部工具包括 `cnex_eval_csharp` 可用。
-- Unity 2019.4.41f2 观察到 `Supports SRE: False`：网关/结构化只读与写/调用工具可用，但动态汇编不可用；`cnex_eval_csharp` 返回 `unsupported` 并提示改用 `members_set`/`methods_invoke`，不会崩溃。
+- SRE（动态程序集/`cnex_eval_csharp`）**取决于具体游戏的运行时构建，不只是 Unity 版本号**：自建的最小 Unity 2019.4.41f2 宿主报告 `Supports SRE: False`（结构化工具可用，eval 返回 `unsupported` 并提示改用 `members_set`/`methods_invoke`，不会崩溃）；真实 Mao's Legacy（同为 Unity 2019.4.41f2）报告 `Supports SRE: True`，eval 实测成功。
 - 只验收 BepInEx 5 Mono；其他上游构建配置保留在仓库但不属于 CNEX 支持面。
 
 ## 已知限制（P0 之后）
