@@ -4,8 +4,6 @@
 
 当前版本：`0.3.0`。仅支持 **Windows x64 / Unity Mono / BepInEx 5**；不支持 BepInEx 6、IL2CPP、MelonLoader 或 Standalone。
 
-> 本仓库是**纯源码仓库**：不包含测试工程、文档目录或任何 PowerShell 脚本；发布压缩包与源码分开管理。仓库中保留 `LICENSE`、`THIRD_PARTY_NOTICES.md`、`THIRDPARTY_LICENSES.md` 等法律/第三方声明文件，它们是合规要求，不是项目文档。
-
 ## 能做什么
 
 - 游戏内独立插件 `Cnex.Runtime`：**35 个运行时工具**
@@ -32,23 +30,20 @@ UnityEditorPackage/        上游 Unity Editor 包的 prefab/元数据（二进�
 img/                       README 配图
 ```
 
-测试工程、验证文档、构建/测试脚本和 CI 不在公开源码仓库中；发布用压缩包独立提供。
-
 ## 使用与分发
 
-游戏内插件压缩包与源码仓库**分开分发**，不放在 Git 仓库里。当前压缩包需要使用者自行准备：
+游戏内插件压缩包在 **GitHub Releases** 页面的 `v0.3.0` 发行版中下载：
 
-1. 目标游戏为 **Unity Mono x64**，并已安装 **BepInEx 5 x64**（实测 5.4.23.6）。压缩包不包含 BepInEx。
-2. 将分发包中的 `plugins/sinai-dev-UnityExplorer/`（6 个 DLL）复制到 `<游戏根>/BepInEx/plugins/`。目标路径形如：
+1. **插件包 `UnityExplorerCNEX-0.3.0-BepInEx5-Mono.zip`**：目标游戏须为 **Unity Mono x64**，并已安装 **BepInEx 5 x64**（实测 5.4.23.6）。压缩包不包含 BepInEx。已安装 BepInEx 5 的游戏直接**解压到游戏根目录**（与 `BepInEx` 文件夹同级）即可；zip 内已经是 `BepInEx/plugins/sinai-dev-UnityExplorer/` 布局（含 6 个 DLL），并带 `licenses/` 与 `INSTALL.txt`。最终路径形如：
    `<游戏根>\BepInEx\plugins\sinai-dev-UnityExplorer\UnityExplorer.BIE5.Mono.dll`
 3. 启动游戏，按 **F7** 打开 UnityExplorer；右上角有 `CNEX AI` 状态按钮（F8 暂停试验）。
-4. 仅使用游戏内中文 UI 不需要 `.NET 8`，也不需要边车。需要 CLI/MCP 时，从独立分发的 `UnityExplorerCNEX.Bridge.zip` 取边车；它**需要 .NET 8 运行时**，并需在 MCP 客户端配置 `cnex.exe mcp [--pid <PID>]`。DSH 用户可把边车复制到不会被构建覆盖的稳定目录并在 profile 添加 `@deepseek-ai/dsh-mcp-manager/server` 服务行。
+4. 仅使用游戏内中文 UI 不需要 `.NET 8`，也不需要边车。需要 CLI/MCP 时，下载 **`UnityExplorerCNEX-0.3.0-Bridge-win-x64.zip`**；它**需要 .NET 8 运行时**，解压后在 MCP 客户端配置 `cnex.exe mcp [--pid <PID>]`。DSH 用户可把边车复制到不会被构建覆盖的稳定目录并在 profile 添加 `@deepseek-ai/dsh-mcp-manager/server` 服务行。
 
-当前 zip 不是“无前置条件的一键安装器”：未安装 BepInEx 的游戏需要先安装 BepInEx 5 x64。`cnex` 自动选择唯一的 CNEX 游戏；多个游戏同时运行请显式传 `--pid`。
+插件 zip 不是“无前置条件的一键安装器”：未安装 BepInEx 的游戏需要先安装 BepInEx 5 x64。`cnex` 自动选择唯一的 CNEX 游戏；多个游戏同时运行请显式传 `--pid`。
 
 ## 从源码构建（可选）
 
-构建链没有被随源码上传（仓库按要求不含任何 `.ps1` 或测试工程），需要自行用 .NET SDK 调用项目文件。固定 SDK 工具链版本见 `global.json`（.NET SDK `10.0.403`）。
+构建使用 .NET SDK 直接调用项目文件；固定 SDK 工具链版本见 `global.json`（.NET SDK `10.0.403`）。
 
 构建所需的部分第三方引用 DLL 因许可/再分发权原因**不在本仓库**：`lib/`、`UniverseLib/lib/`、`UnityEditorPackage/Runtime/*.dll` 均为本机 `.gitignore` 路径。从自己的合法 Unity/BepInEx 环境取得（本仓库固定上游为 `yukieiji/UnityExplorer` commit `a96f3519b60f3ab1907566a1a87f288617f4d5e9` 与 `yukieiji/UniverseLib` commit `0a84d9eedcd6e497e4b20b1e14716de9314f0712`），将上游的 `lib/`、`UniverseLib/lib/`、`UnityEditorPackage/Runtime/*.dll` 放到本地对应忽略路径即可。**不要把这些 DLL 提交到 Git。**
 
