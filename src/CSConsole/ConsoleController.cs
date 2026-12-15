@@ -1,4 +1,4 @@
-﻿using Mono.CSharp;
+using Mono.CSharp;
 using System.Collections;
 using System.Text;
 using UnityExplorer.UI;
@@ -783,7 +783,7 @@ Doorstop example:
 
         foreach (var c in codes)
         {
-            drop.options.Add(new Dropdown.OptionData(c.Label));
+            drop.options.Add(new Dropdown.OptionData(UnityExplorer.Cnex.Localization.Loc.T(c.Label)));
         }
 
         ReloadAndRefreshScript();
@@ -839,7 +839,7 @@ Doorstop example:
                     Path.Combine(ScriptsFolder, file));
 
                 codes.Add(new CodeInfo(label, code));
-                help.options.Add(new Dropdown.OptionData(label));
+                help.options.Add(new Dropdown.OptionData(UnityExplorer.Cnex.Localization.Loc.T(label)));
             }
             catch
             {

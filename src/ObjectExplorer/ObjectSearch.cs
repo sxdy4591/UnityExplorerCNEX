@@ -1,4 +1,4 @@
-﻿using UnityExplorer.UI.Panels;
+using UnityExplorer.UI.Panels;
 using UnityExplorer.UI.Widgets.AutoComplete;
 using UniverseLib.UI;
 using UniverseLib.UI.Models;
@@ -56,7 +56,11 @@ namespace UnityExplorer.ObjectExplorer
             dataHandler.RefreshData();
             resultsScrollPool.Refresh(true);
 
+#if BIE5
+            resultsLabel.text = UnityExplorer.Cnex.Localization.Loc.F("{0} results", currentResults.Count);
+#else
             resultsLabel.text = $"{currentResults.Count} results";
+#endif
         }
 
         public void Update()
@@ -171,7 +175,7 @@ namespace UnityExplorer.ObjectExplorer
 
             GameObject contextDropObj = UIFactory.CreateDropdown(contextGroup, "ContextDropdown", out Dropdown contextDrop, null, 14, OnContextDropdownChanged);
             foreach (string name in Enum.GetNames(typeof(SearchContext)))
-                contextDrop.options.Add(new Dropdown.OptionData(name));
+                contextDrop.options.Add(new Dropdown.OptionData(UnityExplorer.Cnex.Localization.Loc.T(name)));
             UIFactory.SetLayoutElement(contextDropObj, minHeight: 25, flexibleHeight: 0, flexibleWidth: 9999);
 
             // Class input
@@ -202,7 +206,7 @@ namespace UnityExplorer.ObjectExplorer
 
             GameObject childDropObj = UIFactory.CreateDropdown(childFilterRow, "ChildFilterDropdown", out Dropdown childDrop, null, 14, OnChildFilterDropChanged);
             foreach (string name in Enum.GetNames(typeof(ChildFilter)))
-                childDrop.options.Add(new Dropdown.OptionData(name));
+                childDrop.options.Add(new Dropdown.OptionData(UnityExplorer.Cnex.Localization.Loc.T(name)));
             UIFactory.SetLayoutElement(childDropObj, minHeight: 25, flexibleHeight: 0, flexibleWidth: 9999);
 
             childFilterRow.SetActive(false);
@@ -220,7 +224,7 @@ namespace UnityExplorer.ObjectExplorer
             {
                 if (!SceneHandler.DontDestroyExists && name == "DontDestroyOnLoad")
                     continue;
-                sceneDrop.options.Add(new Dropdown.OptionData(name));
+                sceneDrop.options.Add(new Dropdown.OptionData(UnityExplorer.Cnex.Localization.Loc.T(name)));
             }
             UIFactory.SetLayoutElement(sceneDropObj, minHeight: 25, flexibleHeight: 0, flexibleWidth: 9999);
 

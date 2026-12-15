@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <AssemblyName>Cnex.Localization</AssemblyName>
+    <RootNamespace>UnityExplorer.Cnex.Localization</RootNamespace>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Cnex.Protocol\Cnex.Protocol.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="UnityEngine">
+      <HintPath>..\..\..\lib\net35\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <EmbeddedResource Include="Locales\zh-CN.json">
+      <LogicalName>UnityExplorer.Cnex.Localization.Locales.zh-CN.json</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

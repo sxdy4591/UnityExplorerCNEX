@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Reflection.Emit;
 using UnityExplorer.CacheObject;
@@ -160,7 +160,11 @@ namespace UnityExplorer.Inspectors
                 asmText = Path.GetFileName(TargetType.Assembly.Location);
                 dnSpyButton.GameObject.SetActive(true);
             }
+#if BIE5
+            assemblyText.text = UnityExplorer.Cnex.Localization.Loc.F("<color=grey>Assembly:</color> {0}", asmText);
+#else
             assemblyText.text = $"<color=grey>Assembly:</color> {asmText}";
+#endif
 
             // Unity object helper widget
 

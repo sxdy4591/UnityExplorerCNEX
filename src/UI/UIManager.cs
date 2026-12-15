@@ -1,4 +1,4 @@
-﻿using UnityExplorer.Config;
+using UnityExplorer.Config;
 using UnityExplorer.CSConsole;
 using UnityExplorer.Inspectors;
 using UnityExplorer.UI.Panels;
@@ -6,6 +6,9 @@ using UnityExplorer.UI.Widgets;
 using UniverseLib.Input;
 using UniverseLib.UI;
 using UniverseLib.UI.Models;
+#if BIE5
+using UnityExplorer.Cnex.Localization;
+#endif
 
 namespace UnityExplorer.UI
 {
@@ -69,6 +72,15 @@ namespace UnityExplorer.UI
         internal static void InitUI()
         {
             UiBase = UniversalUI.RegisterUI<ExplorerUIBase>(ExplorerCore.GUID, Update);
+
+#if BIE5
+            Loc.Initialize(ConfigManager.UI_Language != null ? ConfigManager.UI_Language.Value : Loc.Chinese);
+            UIFactory.DisplayTextTransform = Loc.T;
+            CnexFonts.Initialize();
+            UniversalUI.SetFonts(CnexFonts.DefaultFont, CnexFonts.ConsoleFont);
+            if (CnexFonts.DefaultFont == null)
+                ExplorerCore.LogWarning("[CNEX] 未能加载中文字体：" + CnexFonts.Failure + "；继续使用默认字体。");
+#endif
 
             UIRootRect = UIRoot.GetComponent<RectTransform>();
             UICanvas = UIRoot.GetComponent<Canvas>();

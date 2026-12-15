@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -15,6 +15,21 @@ namespace UniverseLib.UI
     /// </summary>
     public static class UIFactory
     {
+        /// <summary>
+        /// Optional host-provided hook for display text only (never GameObject names or protocol identifiers).
+        /// Default is null/identity. CNEX sets this to its zh-CN Locale lookup before constructing the UI.
+        /// </summary>
+        public static Func<string, string> DisplayTextTransform;
+
+        internal static string TranslateDisplayText(string text)
+        {
+            if (text == null) return null;
+            var transform = DisplayTextTransform;
+            if (transform == null) return text;
+            try { return transform(text) ?? text; }
+            catch { return text; }
+        }
+
         internal static Vector2 largeElementSize = new(100, 30);
         internal static Vector2 smallElementSize = new(25, 25);
         internal static Color defaultTextColor = Color.white;
@@ -273,7 +288,7 @@ namespace UniverseLib.UI
 
             SetDefaultTextValues(textComp);
 
-            textComp.text = defaultText;
+            textComp.text = TranslateDisplayText(defaultText);
             textComp.color = color == default ? defaultTextColor : color;
             textComp.supportRichText = supportRichText;
             textComp.alignment = alignment;
@@ -323,7 +338,7 @@ namespace UniverseLib.UI
             RuntimeHelper.Instance.Internal_SetColorBlock(button, colors);
 
             Text textComp = textObj.AddComponent<Text>();
-            textComp.text = text;
+            textComp.text = TranslateDisplayText(text);
             SetDefaultTextValues(textComp);
             textComp.alignment = TextAnchor.MiddleCenter;
 
@@ -541,7 +556,7 @@ namespace UniverseLib.UI
             GameObject placeHolderObj = CreateUIObject("Placeholder", textArea);
             Text placeholderText = placeHolderObj.AddComponent<Text>();
             SetDefaultTextValues(placeholderText);
-            placeholderText.text = placeHolderText ?? "...";
+            placeholderText.text = TranslateDisplayText(placeHolderText ?? "...");
             placeholderText.color = new Color(0.5f, 0.5f, 0.5f, 1.0f);
             placeholderText.horizontalOverflow = HorizontalWrapMode.Wrap;
             placeholderText.alignment = TextAnchor.MiddleLeft;
@@ -615,7 +630,7 @@ namespace UniverseLib.UI
             Text itemLabelText = itemLabelObj.AddComponent<Text>();
             SetDefaultTextValues(itemLabelText);
             itemLabelText.alignment = TextAnchor.MiddleLeft;
-            itemLabelText.text = defaultItemText;
+            itemLabelText.text = TranslateDisplayText(defaultItemText);
             itemLabelText.fontSize = itemFontSize;
 
             Text arrowText = arrowObj.AddComponent<Text>();
@@ -722,7 +737,7 @@ namespace UniverseLib.UI
             if (defaultOptions != null)
             {
                 foreach (string option in defaultOptions)
-                    dropdown.options.Add(new Dropdown.OptionData(option));
+                    dropdown.options.Add(new Dropdown.OptionData(TranslateDisplayText(option)));
             }
 
             return dropdownObj;

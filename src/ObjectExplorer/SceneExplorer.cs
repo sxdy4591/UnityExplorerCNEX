@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine.SceneManagement;
 using UnityExplorer.UI;
 using UnityExplorer.UI.Panels;
@@ -283,7 +283,7 @@ namespace UnityExplorer.ObjectExplorer
         private void RefreshSceneLoaderOptions(string filter)
         {
             allSceneDropdown.options.Clear();
-            allSceneDropdown.options.Add(new Dropdown.OptionData(DEFAULT_LOAD_TEXT));
+            allSceneDropdown.options.Add(new Dropdown.OptionData(UnityExplorer.Cnex.Localization.Loc.T(DEFAULT_LOAD_TEXT)));
 
             foreach (string scene in SceneHandler.AllSceneNames)
             {

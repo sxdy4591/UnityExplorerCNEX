@@ -1,5 +1,8 @@
-﻿using UnityExplorer.CacheObject.Views;
+using UnityExplorer.CacheObject.Views;
 using UnityExplorer.Config;
+#if BIE5
+using UnityExplorer.Cnex.Localization;
+#endif
 
 namespace UnityExplorer.CacheObject
 {
@@ -10,8 +13,14 @@ namespace UnityExplorer.CacheObject
             this.RefConfigElement = configElement;
             this.FallbackType = configElement.ElementType;
 
-            this.NameLabelText = $"<color=cyan>{configElement.Name}</color>" +
-                $"\r\n<color=grey><i>{configElement.Description}</i></color>";
+            string displayName = configElement.Name;
+            string displayDescription = configElement.Description;
+#if BIE5
+            displayName = Loc.T(displayName);
+            displayDescription = Loc.T(displayDescription);
+#endif
+            this.NameLabelText = $"<color=cyan>{displayName}</color>" +
+                $"\r\n<color=grey><i>{displayDescription}</i></color>";
             this.NameLabelTextRaw = string.Empty;
 
             configElement.OnValueChangedNotify += UpdateValueFromSource;

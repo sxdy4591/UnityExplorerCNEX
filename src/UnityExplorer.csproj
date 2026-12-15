@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -214,6 +214,7 @@
       <HintPath>..\lib\net35\BepInEx\BepInEx.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <ProjectReference Include="..\cnex\src\Cnex.Localization\Cnex.Localization.csproj" />
   </ItemGroup>
   <!-- BepInEx 6 Mono -->
   <ItemGroup Condition="'$(Configuration)'=='BIE6_Mono'">

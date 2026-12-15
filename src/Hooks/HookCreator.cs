@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using UnityExplorer.CSConsole;
 using UnityExplorer.Runtime;
 using UnityExplorer.UI.Panels;
@@ -98,7 +98,11 @@ namespace UnityExplorer.Hooks
 
         public void SetAddHooksLabelType(string typeText)
         {
+#if BIE5
+            AddHooksLabel.text = UnityExplorer.Cnex.Localization.Loc.F("Adding hooks to: {0}", typeText);
+#else
             AddHooksLabel.text = $"Adding hooks to: {typeText}";
+#endif
 
             AddHooksMethodFilterInput.GameObject.SetActive(true);
             AddHooksScrollPool.UIRoot.SetActive(true);
@@ -200,7 +204,11 @@ namespace UnityExplorer.Hooks
         internal static void SetEditedHook(HookInstance hook)
         {
             CurrentEditedHook = hook;
+#if BIE5
+            EditingHookLabel.text = UnityExplorer.Cnex.Localization.Loc.F("Editing: {0}", SignatureHighlighter.Parse(hook.TargetMethod.DeclaringType, false, hook.TargetMethod));
+#else
             EditingHookLabel.text = $"Editing: {SignatureHighlighter.Parse(hook.TargetMethod.DeclaringType, false, hook.TargetMethod)}";
+#endif
             EditorInput.Text = hook.PatchSourceCode;
         }
 

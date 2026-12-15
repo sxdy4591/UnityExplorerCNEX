@@ -1,4 +1,4 @@
-﻿using UnityExplorer.UI;
+using UnityExplorer.UI;
 
 namespace UnityExplorer.Config
 {
@@ -36,6 +36,9 @@ namespace UnityExplorer.Config
         public static ConfigElement<KeyCode> LOCK_TIME_SCALE_TO_NORMAL;
         public static ConfigElement<KeyCode> LOCK_TIME_SCALE_TO_HALF;
         public static ConfigElement<KeyCode> LOCK_TIME_SCALE_TO_DOUBLE;
+#if BIE5
+        public static ConfigElement<string> UI_Language;
+#endif
 
         // internal configs
         internal static InternalConfigHandler InternalHandler { get; private set; }
@@ -83,6 +86,12 @@ namespace UnityExplorer.Config
 
         private static void CreateConfigElements()
         {
+#if BIE5
+            UI_Language = new("UI Language",
+                "Interface language: zh-CN (default) or en.",
+                "zh-CN");
+#endif
+
             Master_Toggle = new("UnityExplorer Toggle",
                 "The key to enable or disable UnityExplorer's menu and features.",
                 KeyCode.F7);
@@ -177,6 +186,9 @@ namespace UnityExplorer.Config
             LOCK_TIME_SCALE_TO_DOUBLE = new("Speed-Up Keybind",
                 "Shortcut key for setting TimeScale to double",
                 KeyCode.None);
+#if BIE5
+            if (UI_Language.Value == null) UI_Language.Value = "zh-CN";
+#endif
         }
     }
 }

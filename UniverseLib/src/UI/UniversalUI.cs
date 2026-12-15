@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -43,6 +43,16 @@ public static class UniversalUI
 
     /// <summary>The backup UI shader, if it was loaded.</summary>
     public static Shader BackupShader { get; private set; }
+
+    /// <summary>
+    /// Allows the hosting mod to install a CJK-capable font pair after UniverseLib has loaded its
+    /// default asset bundle and before any UI panels are constructed. Pass null to keep the current font.
+    /// </summary>
+    public static void SetFonts(Font defaultFont, Font consoleFont)
+    {
+        if (defaultFont != null) DefaultFont = defaultFont;
+        if (consoleFont != null) ConsoleFont = consoleFont;
+    }
 
     /// <summary>The default color used by UniverseLib for enabled buttons.</summary>
     public static Color EnabledButtonColor { get; } = new(0.2f, 0.4f, 0.28f);

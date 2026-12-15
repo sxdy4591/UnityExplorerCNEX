@@ -1,4 +1,4 @@
-﻿using UniverseLib.Input;
+using UniverseLib.Input;
 using UniverseLib.UI;
 using UniverseLib.UI.Models;
 #if UNHOLLOWER
@@ -262,12 +262,20 @@ namespace UnityExplorer.UI.Panels
             if (inFreeCamMode)
             {
                 RuntimeHelper.SetColorBlockAuto(startStopButton.Component, new(0.4f, 0.2f, 0.2f));
+#if BIE5
+                startStopButton.ButtonText.text = UnityExplorer.Cnex.Localization.Loc.T("End Freecam");
+#else
                 startStopButton.ButtonText.text = "End Freecam";
+#endif
             }
             else
             {
                 RuntimeHelper.SetColorBlockAuto(startStopButton.Component, new(0.2f, 0.4f, 0.2f));
+#if BIE5
+                startStopButton.ButtonText.text = UnityExplorer.Cnex.Localization.Loc.T("Begin Freecam");
+#else
                 startStopButton.ButtonText.text = "Begin Freecam";
+#endif
             }
         }
 

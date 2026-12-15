@@ -1,4 +1,4 @@
-﻿using UnityExplorer.Config;
+using UnityExplorer.Config;
 using UnityExplorer.Inspectors.MouseInspectors;
 using UnityExplorer.UI;
 using UnityExplorer.UI.Panels;
@@ -193,7 +193,11 @@ namespace UnityExplorer.Inspectors
             lastMousePos = mousePos;
 
             // use the raw mouse pos for the label
+#if BIE5
+            mousePosLabel.text = UnityExplorer.Cnex.Localization.Loc.F("<color=grey>Mouse Position:</color> {0}", mousePos.ToString());
+#else
             mousePosLabel.text = $"<color=grey>Mouse Position:</color> {mousePos.ToString()}";
+#endif
 
             // constrain the mouse pos we use within certain bounds
             if (mousePos.x < 350)
